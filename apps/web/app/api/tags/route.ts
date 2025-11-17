@@ -1,6 +1,6 @@
-import { ITaskLabelsCreate } from '@app/interfaces';
-import { authenticatedGuard } from '@app/services/server/guards/authenticated-guard-app';
-import { createLabelsRequest, getTaskLabelsListRequest } from '@app/services/server/requests/task-labels';
+import { ITagCreate } from '@/core/types/interfaces/tag/tag';
+import { authenticatedGuard } from '@/core/services/server/guards/authenticated-guard-app';
+import { createLabelsRequest, getTaskLabelsListRequest } from '@/core/services/server/requests/task-labels';
 import { NextResponse } from 'next/server';
 
 export async function GET(req: Request) {
@@ -24,13 +24,13 @@ export async function GET(req: Request) {
 
 export async function POST(req: Request) {
 	const res = new NextResponse();
-	const body = (await req.json()) as ITaskLabelsCreate;
+	const body = (await req.json()) as ITagCreate;
 
 	const { $res, user, access_token } = await authenticatedGuard(req, res);
 
 	if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
-	const response = await createLabelsRequest(body, access_token, body?.tenantId);
+	const response = await createLabelsRequest(body, access_token || '', body?.tenantId);
 
 	return $res(response.data);
 }

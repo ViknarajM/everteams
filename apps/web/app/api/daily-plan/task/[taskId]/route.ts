@@ -1,16 +1,22 @@
-import { INextParams } from '@app/interfaces';
-import { authenticatedGuard } from '@app/services/server/guards/authenticated-guard-app';
-import { getPlansByTask } from '@app/services/server/requests';
+import { authenticatedGuard } from '@/core/services/server/guards/authenticated-guard-app';
+import { getPlansByTask } from '@/core/services/server/requests';
 import { NextResponse } from 'next/server';
 
-export async function GET(req: Request, { params }: INextParams) {
+export async function GET(req: Request, { params }: { params: Promise<{ taskId: string }> }) {
+	const taskId = (await params).taskId;
 	const res = new NextResponse();
-	const { taskId } = params;
 	if (!taskId) {
 		return;
 	}
 
-	const { $res, user, tenantId, organizationId, access_token } = await authenticatedGuard(req, res);
+	const {
+		$res,
+		user,
+		tenantId,
+		organizationId,
+		teamId: organizationTeamId,
+		access_token
+	} = await authenticatedGuard(req, res);
 
 	if (!user) return $res('Unauthorized');
 
@@ -18,7 +24,8 @@ export async function GET(req: Request, { params }: INextParams) {
 		taskId,
 		bearer_token: access_token,
 		organizationId,
-		tenantId
+		tenantId,
+		organizationTeamId
 	});
 
 	return $res(response.data);

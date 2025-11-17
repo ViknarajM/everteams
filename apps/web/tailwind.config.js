@@ -1,34 +1,68 @@
-const { createGlobPatternsForDependencies } = require('@nx/react/tailwind');
-const { join } = require('path');
 /** @type {import('tailwindcss').Config} */
+
+import defaultTheme from 'tailwindcss/defaultTheme';
 module.exports = {
 	darkMode: ['class'],
 	content: [
-		'./pages/**/*.{ts,tsx}',
-		'./components/**/*.{ts,tsx}',
-		'./app/**/*.{ts,tsx}',
-		'./src/**/*.{ts,tsx}',
-		join(__dirname, '{src,pages,components,lib}/**/*!(*.stories|*.spec).{ts,tsx,html}'),
-		...createGlobPatternsForDependencies(__dirname)
+		'./app/**/*.{js,ts,jsx,tsx,mdx}',
+		'./pages/**/*.{js,ts,jsx,tsx,mdx}',
+		'./components/**/*.{js,ts,jsx,tsx,mdx}',
+		'./core/**/*.{js,ts,jsx,tsx,mdx}',
+		'./lib/**/*.{js,ts,jsx,tsx,mdx}',
+		'./utils/**/*.{js,ts,jsx,tsx,mdx}',
+		'./hooks/**/*.{js,ts,jsx,tsx,mdx}',
+		'./icons/**/*.{js,ts,jsx,tsx,mdx}',
+		'./assets/**/*.{js,ts,jsx,tsx,mdx}'
 	],
+
+	corePlugins: {
+		fontSmoothing: true
+	},
 	theme: {
 		screens: {
+			...defaultTheme.screens,
+			xss: '375px',
 			xs: '414px',
 			sm: '576px',
 			md: '768px',
-			lg: '992px',
-			xl: '1200px',
+			lg: '1024px',
+			xl: '1280px',
 			'2xl': '1400px',
-			'3xl': '1600px'
+			'3xl': '1540px',
+			'4xl': '1680px',
+			'5xl': '1820px',
+			'6xl': '1960px',
+			'7xl': '2100px'
 		},
 		container: {
-			center: true,
+			center: 'true',
 			padding: '2rem',
 			screens: {
 				'2xl': '1400px'
 			}
 		},
 		extend: {
+			fontSize: {
+				xs: ['12px', '18px'],
+				sm: ['14px', '20px'],
+				base: ['16px', '24px'],
+				lg: ['18px', '28px'],
+				xl: ['20px', '30px'],
+				'2xl': ['24px', '32px'],
+				'3xl': ['30px', '36px'],
+				'4xl': ['36px', '40px'],
+				'5xl': ['48px', '1']
+			},
+			lineHeight: {
+				tight: '1.2',
+				normal: '1.5',
+				relaxed: '1.625'
+			},
+			letterSpacing: {
+				tight: '-0.015em',
+				normal: '0em',
+				wide: '0.015em'
+			},
 			colors: {
 				transparent: 'transparent',
 				current: 'currentColor',
@@ -54,7 +88,6 @@ module.exports = {
 					light: '#6755C9',
 					xlight: '#8E76FA',
 					mid: '#483A95',
-
 					foreground: 'hsl(var(--primary-foreground))'
 				},
 				dark: {
@@ -62,16 +95,12 @@ module.exports = {
 					lighter: '#1E2430',
 					DEFAULT: '#1A1C1E'
 				},
-
 				'regal-blue': '#6A71E7',
 				'regal-rose': '#E93CB9',
-
 				border: 'hsl(var(--border))',
-				// input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',
 				background: 'hsl(var(--background))',
 				foreground: 'hsl(var(--foreground))',
-
 				secondary: {
 					DEFAULT: 'hsl(var(--secondary))',
 					foreground: 'hsl(var(--secondary-foreground))'
@@ -95,6 +124,16 @@ module.exports = {
 				card: {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
+				},
+				sidebar: {
+					DEFAULT: 'hsl(var(--sidebar-background))',
+					foreground: 'hsl(var(--sidebar-foreground))',
+					primary: 'hsl(var(--sidebar-primary))',
+					'primary-foreground': 'hsl(var(--sidebar-primary-foreground))',
+					accent: 'hsl(var(--sidebar-accent))',
+					'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
+					border: 'hsl(var(--sidebar-border))',
+					ring: 'hsl(var(--sidebar-ring))'
 				}
 			},
 			fontFamily: {
@@ -119,24 +158,31 @@ module.exports = {
 			},
 			keyframes: {
 				'accordion-down': {
-					from: { height: 0 },
-					to: { height: 'var(--radix-accordion-content-height)' }
+					from: {
+						height: '0'
+					},
+					to: {
+						height: 'var(--radix-accordion-content-height)'
+					}
 				},
 				'accordion-up': {
-					from: { height: 'var(--radix-accordion-content-height)' },
-					to: { height: 0 }
+					from: {
+						height: 'var(--radix-accordion-content-height)'
+					},
+					to: {
+						height: '0'
+					}
 				}
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
-				'accordion-up': 'accordion-up 0.2s ease-out'
+				'accordion-up': 'accordion-up 0.2s ease-out',
+				spine: 'spin 10s linear infinite'
 			},
 			typography: {
 				DEFAULT: {
 					css: {
 						maxWidth: '100ch',
-						// Add margin top and bottom for all HTML tags if needed
-
 						'h3, h4, h5, h6, p, span, em, ul, ol, dl, blockquote, code, figure, pre': {
 							marginTop: '0.5rem',
 							marginBottom: '0.5rem',
@@ -157,9 +203,16 @@ module.exports = {
 							marginBottom: '0.35rem',
 							lineHeight: '30px'
 						},
-						'h1 span': { fontSize: '1.3rem' },
-						'h2 span': { fontSize: '1.1rem', fontWeight: 'bold' },
-						'strong span': { fontWeight: '600' }
+						'h1 span': {
+							fontSize: '1.3rem'
+						},
+						'h2 span': {
+							fontSize: '1.1rem',
+							fontWeight: 'bold'
+						},
+						'strong span': {
+							fontWeight: '600'
+						}
 					}
 				}
 			}

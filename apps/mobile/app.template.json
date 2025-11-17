@@ -17,9 +17,19 @@
 			"fallbackToCacheTimeout": 0,
 			"url": "https://u.expo.dev/$EXPO_PROJECT_ID"
 		},
+		"newArchEnabled": false,
 		"jsEngine": "hermes",
 		"assetBundlePatterns": ["**/*"],
 		"plugins": [
+			[
+				"@sentry/react-native/expo",
+				{
+					"organization": "$EXPO_SENTRY_ORG",
+					"project": "$EXPO_SENTRY_PROJECT",
+					"dsn": "$EXPO_PUBLIC_SENTRY_DSN",
+					"url": "https://sentry.io/"
+				}
+			],
 			[
 				"expo-media-library",
 				{
@@ -28,23 +38,35 @@
 					"isAccessMediaLocationEnabled": true
 				}
 			],
-			"sentry-expo",
+			[
+				"expo-image-picker",
+				{
+					"photosPermission": "The app accesses your photos to let you share them with your team members."
+				}
+			],
 			[
 				"expo-build-properties",
 				{
+					"ios": {
+						"newArchEnabled": false,
+						"deploymentTarget": "15.1",
+						"config": {
+							"usesNonExemptEncryption": false
+						}
+					},
 					"android": {
 						"enableProguardInReleaseBuilds": true,
 						"extraProguardRules": "-keep public class com.horcrux.svg.** {*;}",
 						"allowBackup": false,
-						"minSdkVersion": 23,
-						"targetSdkVersion": 34
+						"minSdkVersion": 24,
+						"targetSdkVersion": 35
 					}
 				}
 			]
 		],
 		"android": {
 			"icon": "./assets/images/app-icon-android-legacy-ever-teams.png",
-			"package": "ever.team",
+			"package": "$EXPO_PROJECT_PACKAGE_NAME",
 			"adaptiveIcon": {
 				"foregroundImage": "./assets/images/app-icon-android-adaptive-foreground-ever.png",
 				"backgroundImage": "./assets/images/app-icon-android-adaptive-background.png"
@@ -57,13 +79,15 @@
 			"permissions": [
 				"android.permission.READ_EXTERNAL_STORAGE",
 				"android.permission.WRITE_EXTERNAL_STORAGE",
-				"android.permission.ACCESS_MEDIA_LOCATION"
+				"android.permission.ACCESS_MEDIA_LOCATION",
+				"android.permission.READ_MEDIA_IMAGES",
+				"android.permission.READ_MEDIA_VIDEO"
 			]
 		},
 		"ios": {
 			"icon": "./assets/images/app-icon-ios-ever-teams.png",
 			"supportsTablet": true,
-			"bundleIdentifier": "co.ever.teams",
+			"bundleIdentifier": "$EXPO_PROJECT_IOS_BUNDLE_IDENTIFIER",
 			"splash": {
 				"image": "./assets/images/splash-ever-teams.png",
 				"tabletImage": "./assets/images/splash-logo-ever-teams-ios-tablet.png",
@@ -74,6 +98,9 @@
 				"NSCameraUsageDescription": "This app uses the camera to scan barcodes on event tickets.",
 				"NSPhotoLibraryUsageDescription": "Allow $(PRODUCT_NAME) to access your photos.",
 				"NSPhotoLibraryAddUsageDescription": "Allow $(PRODUCT_NAME) to save photos."
+			},
+			"config": {
+				"usesNonExemptEncryption": false
 			}
 		},
 		"web": {
@@ -86,9 +113,12 @@
 		},
 		"extra": {
 			"eas": {
-				"projectId": "$EXPO_PROJECT_ID"
+				"projectId": "$EXPO_PROJECT_ID",
+				"sentry": {
+					"release": "$EXPO_PROJECT_NAME@0.1.0"
+				}
 			}
 		},
-		"runtimeVersion": "exposdk:48.0.0"
+		"runtimeVersion": "exposdk:53.0.0"
 	}
 }

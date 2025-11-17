@@ -1,9 +1,11 @@
-import { INextParams, ITaskLabelsCreate } from '@app/interfaces';
-import { authenticatedGuard } from '@app/services/server/guards/authenticated-guard-app';
-import { deleteTaskLabelsRequest, editTaskLabelsRequest } from '@app/services/server/requests';
+import { INextParams } from '@/core/types/interfaces/common/data-response';
+import { authenticatedGuard } from '@/core/services/server/guards/authenticated-guard-app';
+import { deleteTaskLabelsRequest, editTaskLabelsRequest } from '@/core/services/server/requests';
 import { NextResponse } from 'next/server';
+import { ITagCreate } from '@/core/types/interfaces/tag/tag';
 
-export async function DELETE(req: Request, { params }: INextParams) {
+export async function DELETE(req: Request, props: INextParams) {
+	const params = await props.params;
 	const res = new NextResponse();
 
 	if (!params.id) {
@@ -18,21 +20,22 @@ export async function DELETE(req: Request, { params }: INextParams) {
 
 	const response = await deleteTaskLabelsRequest({
 		id: params.id,
-		bearer_token: access_token,
-		tenantId
+		bearer_token: access_token || '',
+		tenantId: tenantId || ''
 	});
 
 	return $res(response.data);
 }
 
-export async function PUT(req: Request, { params }: INextParams) {
+export async function PUT(req: Request, props: INextParams) {
+	const params = await props.params;
 	const res = new NextResponse();
 
 	if (!params.id) {
 		return NextResponse.json({}, { status: 400 });
 	}
 
-	const body = (await req.json()) as unknown as ITaskLabelsCreate;
+	const body = (await req.json()) as unknown as ITagCreate;
 
 	const { $res, user, access_token, tenantId } = await authenticatedGuard(req, res);
 
@@ -43,8 +46,8 @@ export async function PUT(req: Request, { params }: INextParams) {
 	const response = await editTaskLabelsRequest({
 		id: params.id,
 		datas: body,
-		bearer_token: access_token,
-		tenantId
+		bearer_token: access_token || '',
+		tenantId: tenantId || ''
 	});
 
 	return $res(response.data);

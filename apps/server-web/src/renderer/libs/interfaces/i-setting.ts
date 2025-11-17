@@ -29,21 +29,23 @@ interface IServerSetting {
   PORT: number;
   GAUZY_API_SERVER_URL: string;
   NEXT_PUBLIC_GAUZY_API_SERVER_URL: string;
+  DESKTOP_WEB_SERVER_HOSTNAME?: string;
 }
 
 interface IPopup {
-  type: 'success' | 'error' | 'none';
+  type: 'success' | 'error' | 'none' | 'warning';
   isShow: boolean;
+  isDialog: boolean;
 }
 
 interface ILanguages {
   code: string;
-  label: string;
+  label?: string;
 }
 
 type IUpdateSetting = {
   autoUpdate: boolean;
-  updateCheckPeriode: string;
+  updateCheckPeriod: string;
 };
 
 type IAbout = {

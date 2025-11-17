@@ -13,17 +13,17 @@
  * @refresh reset
  */
 import { Platform } from 'react-native';
-import { Reactotron } from './reactotronClient';
-import { ArgType } from 'reactotron-core-client';
+import { Reactotron } from './reactotron-client';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { onSnapshot } from 'mobx-state-tree';
-import { mst } from 'reactotron-mst';
-import { RootStore } from '../../models/RootStore';
+import { RootStore } from '../../models/root-store';
 import { clear } from '../../utils/storage';
-import { ReactotronConfig, DEFAULT_REACTOTRON_CONFIG } from './reactotronConfig';
-import { goBack, resetRoot, navigate } from '../../navigators/navigationUtilities';
-import { fakeReactotron } from './reactotronFake';
+import { ReactotronConfig, DEFAULT_REACTOTRON_CONFIG } from './reactotron-config';
+import { goBack, resetRoot, navigate } from '../../navigators/navigation-utilities';
+import { fakeReactotron } from './reactotron-fake';
 
+const { mst } = require('reactotron-mst');
+const { ArgType } = require('reactotron-core-client');
 /**
  * We tell typescript we intend to hang Reactotron off of the console object.
  *
@@ -49,7 +49,7 @@ if (__DEV__) {
 	console.tron = Reactotron; // attach reactotron to `console.tron`
 } else {
 	// attach a mock so if things sneak by our __DEV__ guards, we won't crash.
-	console.tron = fakeReactotron;
+	console.tron = fakeReactotron as unknown as typeof Reactotron;
 }
 
 const config = DEFAULT_REACTOTRON_CONFIG;
@@ -77,7 +77,7 @@ export function setReactotronRootStore(rootStore: RootStore, initialData: any) {
 		}
 
 		// tracks the current MobX-State-Tree tree in Reactotron's "State" tab
-		Reactotron.trackMstNode(rootStore);
+		(Reactotron as any).trackMstNode(rootStore);
 	}
 }
 

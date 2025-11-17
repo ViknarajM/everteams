@@ -1,5 +1,5 @@
-import { authenticatedGuard } from '@app/services/server/guards/authenticated-guard-app';
-import { taskActivityRequest } from '@app/services/server/requests';
+import { authenticatedGuard } from '@/core/services/server/guards/authenticated-guard-app';
+import { taskActivityRequest } from '@/core/services/server/requests';
 import { NextResponse } from 'next/server';
 
 export async function GET(req: Request) {
@@ -15,7 +15,7 @@ export async function GET(req: Request) {
 
 	const { data } = await taskActivityRequest(
 		{
-			'taskIds[0]': taskId,
+			taskIds: [taskId],
 			tenantId,
 			organizationId,
 			defaultRange: 'false'

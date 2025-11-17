@@ -1,6 +1,63 @@
 {
 	"TITLE": "Ever צוותים",
+	"sidebar": {
+		"DASHBOARD": "לוח מחוונים",
+		"FORYOU": "כללי",
+		"HOME": "בית",
+		"INBOX": "דואר נכנס",
+		"PROJECTS": "פרויקטים",
+		"FAVORITES": "מועדפים",
+		"TASKS": "משימות",
+		"MY_TASKS": "המשימות שלי",
+		"TEAMTASKS": "משימות הצוות",
+		"MY_WORKS": "העבודות שלי",
+		"TIME_AND_ACTIVITY": "זמן ופעילות",
+		"WORK_DIARY": "יומן עבודה",
+		"REPORTS": "דוחות",
+		"TIMESHEETS": "גיליונות זמנים",
+		"MANUAL_TIME_EDIT": "עריכת זמן ידנית",
+		"WEEKLY_LIMIT": "מגבלה שבועית",
+		"ACTUAL_AND_EXPECTED_HOURS": "שעות בפועל וצפויות",
+		"PAYMENTS_DUE": "תשלומים מגיעים",
+		"PROJECT_BUDGET": "תקציב פרויקט"
+	},
 	"common": {
+		"APPLICATION": "יישום",
+		"TIME_SPENT": "זמן שנוצל",
+		"PERCENT_USED": "אחוז בשימוש",
+		"NO_ACTIVITY_DATA": "אין נתוני פעילות זמינים",
+		"SELECT_DIFFERENT_DATE": "בחר טווח תאריכים אחר או בדוק מאוחר יותר",
+		"PENDING_TASKS": "משימות ממתינות",
+		"RECENT_TASKS": "משימות אחרונות",
+		"OLDER_TASKS": "משימות ישנות",
+		"SHOW_MORE": "הצג עוד",
+		"TASKS": "משימות",
+		"MEN_HOURS": "שעות עבודה",
+		"MEMBERS_WORKED": "חברים שעבדו",
+		"COLLAPSE_COLUMN": "כווץ עמודה",
+		"EXPAND_COLUMN": "הרחב עמודה",
+		"START_DATE": "תאריך התחלה",
+		"END_DATE": "תאריך סיום",
+		"MEMBERS": "חברים",
+		"MANAGERS": "מנהלים",
+		"EDIT_STATUS": "ערוך סטטוס",
+		"ADD_TIME_ENTRY": "הוסף כניסת זמן",
+		"OPT_IN_UPDATES": "בחר לקבל עדכונים וחדשות על {appName}.",
+		"SUBSCRIBE_NEWSLETTER": "הירשם לניוזלטר שלנו",
+		"VIEW_PROJECT": "צפה בפרויקט",
+		"SHARE_PROJECT": "שתף פרויקט",
+		"DELETE_PROJECT": "מחק פרויקט",
+		"DELETE_CONFIRMATION": "האם אתה בטוח שברצונך למחוק?",
+		"IRREVERSIBLE_ACTION_WARNING": "פעולה זו בלתי הפיכה. כל הנתונים הקשורים יימחקו.",
+		"SHIFT_TIMING": "זמן משמרת",
+		"ADD_ANOTHER_PERIOD": "הוסף תקופה נוספת",
+		"REMOVE_PERIOD": "הסר תקופה",
+		"DATE_AND_TIME": "תאריך ושעה",
+		"NOTES": "הערות",
+		"CHANGE_STATUS": "שנה מצב",
+		"TYPES": "סוגים",
+		"LINK_TO_PROJECT": "קישור לפרויקט",
+		"SELECT_A_PROJECT": "בחר פרויקט",
 		"ACCEPT": "קבל",
 		"ACCEPTED": "התקבל",
 		"REJECT": "דחה",
@@ -84,6 +141,10 @@
 		"PUBLIC_TASK_LABEL": "הפוך לפומבית",
 		"PRIVATE_TASK_LABEL": "הפוך לפרטית",
 		"CREATE_TASK": "צור משימה חדשה",
+		"REMOVE_FAVORITE_TASK": "הסר משימה מהמועדפים",
+		"ADD_FAVORITE_TASK": "הוסף משימה למועדפים",
+		"NO_PROJECT": "אין פרויקט",
+		"NO_FAVORITE_TASK": "אין משימות מועדפות עדיין",
 		"LINK_TASK": "בחר בעיה קשורה",
 		"LINK": "קישור",
 		"LINKS": "קישורים",
@@ -93,6 +154,7 @@
 		"DESCRIPTION": "תיאור",
 		"CHILD_ISSUE_TASK": "בחר בעיה ילדה",
 		"CREATE_TEAM": "צור צוות חדש",
+		"CREATE_PROJECT": "צור פרויקט חדש",
 		"ALL_TEAMS": "כל הקבוצות",
 		"VERIFY_ACCOUNT_MSG": "אנא אמת את החשבון שלך לפני שתתחיל להשתמש באפליקציה",
 		"CREATE_ROLE": "צור תפקיד",
@@ -150,12 +212,16 @@
 		"CANCEL": "בטל",
 		"DISCARD": "בטל",
 		"EXISTING_MEMBER": "כבר חבר",
+		"TEAM_MEMBER_EMAIL_ADDRESS": "כתובת אימייל של חבר צוות",
 		"NEW_MEMBER": "הפוך לחבר",
 		"BACK": "חזור",
 		"JOIN_REQUEST": "בקש הצטרפות",
 		"PERMISSION": "הרשאה",
 		"SEARCH": "חפש",
 		"ADD_PARENT": "הוסף הורה",
+		"PARENT_TASK_ASSIGNED_SUCCESS": "משימת ההורה \"{parentTitle}\" הוקצתה בהצלחה ל-\"{childTitle}\"",
+		"PARENT_TASK_ASSIGNMENT_FAILED": "הקצאת המשימה \"{childTitle}\" להורה \"{parentTitle}\" נכשלה",
+		"PARENT_TASK_ASSIGNMENT_ERROR": "אירעה שגיאה בהקצאת משימת ההורה \"{parentTitle}\" למשימה \"{childTitle}\". נסה שוב.",
 		"BLOCKS": "חוסמים",
 		"CLONES": "משכפלים",
 		"DUPLICATES": "מכפילים",
@@ -170,6 +236,8 @@
 		"NO_TASKS": "אין משימות",
 		"FULL_WIDTH": "רוחב מלא",
 		"TASK_INPUT_DISABLED_MESSAGE_WHEN_TIMER_RUNNING": "אנא עצור את הטיימר לפני שינוי המשימה",
+		"TEAM_SWITCH_DISABLED_MESSAGE_WHEN_TIMER_RUNNING": "אנא עצור את הטיימר לפני החלפת הצוות",
+		"CREATE_DISABLED_MESSAGE_WHEN_TIMER_RUNNING": "אנא עצור את הטיימר לפני יצירת פריטים חדשים",
 		"COLLABORATE_DIALOG_TITLE": "התחל שיתוף פעולה",
 		"COLLABORATE_DIALOG_SUB_TITLE": "הזמן חבר/ים והתחל לשתף פעולה",
 		"COLLABORATE_DIALOG_FOOTER_MESSAGE": "התחל פגישה או שיתוף פעולה בלוח",
@@ -195,10 +263,185 @@
 		"SELECT_TEAM_MEMBER": "בחר חבר צוות",
 		"ALL_MEMBERS": "כל החברים",
 		"NOT_WORKING": "לא עובד",
+		"COST_BASED": "מבוסס על עלות",
+		"HOURS_BASED": "מבוסס על שעות",
+		"MANAGER": "מנהל",
+		"BUDGET_TYPE": "סוג תקציב",
+		"CLEAR_FILTERS": "נקה סננים",
+		"APPLY_FILTERS": "החל סננים",
 		"WORKING": "עובד",
 		"PAUSED": "מושהה",
 		"ONLINE": "מחובר",
-		"SKIP_ADD_LATER": "הוסף מאוחר יותר"
+		"SKIP_ADD_LATER": "הוסף מאוחר יותר",
+		"DAILYPLAN": "מְתוּכנָן",
+		"INVITATION_SENT": "ההזמנה נשלחה בהצלחה",
+		"INVITATION_SENT_TO_USER": "ההזמנה נשלחה ל{email}.",
+		"CALENDAR": "לוח שנה",
+		"SELECT": "בחר",
+		"SAVE_CHANGES": "שמור שינויים",
+		"plan": {
+			"SINGULAR": "תכנית",
+			"PLURAL": "תכניות",
+			"CHOOSE_DATE": "בחר תאריך כדי לראות תוכנית",
+			"PLAN_NOT_FOUND": "התוכנית לא נמצאה",
+			"FOR_DATE": "תכנית ל-{date}",
+			"FOR_TODAY": "תכנית להיום",
+			"FOR_TOMORROW": "תכנית למחר",
+			"EDIT_PLAN": "ערוך תוכנית",
+			"TRACKED_TIME": "זמן מעקב",
+			"SEE_PLANS": "ראה תוכניות",
+			"ADD_PLAN": "הוסף תוכנית",
+			"DELETE_THIS_PLAN": "מחק את התוכנית הזו"
+		},
+		"DAYOFWEEK": {
+			"Monday": "יום ראשון",
+			"Tuesday": "יום שני",
+			"Wednesday": "יום שלישי",
+			"Thursday": "יום רביעי",
+			"Friday": "יום חמישי",
+			"Saturday": "יום שישי",
+			"Sunday": "יום שבת"
+		},
+		"teamStats": {
+			"MEMBER": "חבר",
+			"MEMBERS_WORKED": "חברים שעבדו",
+			"TOTAL_TIME": "זמן כולל",
+			"TOTAL_HOURS": "סך השעות",
+			"TRACKED": "נעקב",
+			"MANUALLY_ADDED": "נוסף ידנית",
+			"MANUAL": "ידני",
+			"ACTIVE_TIME": "זמן פעיל",
+			"IDLE_TIME": "זמן סרק",
+			"IDLE": "לא פעיל",
+			"UNKNOWN_ACTIVITY": "פעילות לא ידועה",
+			"ACTIVITY_LEVEL": "רמת פעילות",
+			"NO_DATA_AVAILABLE": "לא יוכל להציג נתונים"
+		},
+		"timesheets": {
+			"SINGULAR": "דוח שעות",
+			"PLURAL": "דוחות שעות"
+		},
+		"DAYS": {
+			"sun": "יום א׳",
+			"mon": "יום ב׳",
+			"tue": "יום ג׳",
+			"wed": "יום ד׳",
+			"thu": "יום ה׳",
+			"fri": "יום ו׳",
+			"sat": "שבת"
+		},
+		"COPY_ISSUE_LINK": "העתק קישור לבעיה",
+		"MAKE_A_COPY": "בצע עותק",
+		"ASSIGNEE": "נמען",
+		"CHANGE_RELATIONS": "שנה יחסים",
+		"SET_AS_NEXT": "הגדר כהבא",
+		"MOVE_TO": "העבר אל",
+		"SELECT_DATE": "בחר תאריך",
+		"SELECT_AND_CLOSE": "בחר וסגור",
+		"SORT": "מיין",
+		"ICON": "סמל",
+		"SELECT_ROLE": "אנא בחר תפקיד",
+		"ADD_TIME": "הוסף זמן",
+		"VIEW_TIMESHEET": "הצג גיליון זמן",
+		"FILTER_TODAY": "היום",
+		"FILTER_LAST_7_DAYS": "ה-7 ימים האחרונים",
+		"FILTER_LAST_30_DAYS": "ה-30 ימים האחרונים",
+		"FILTER_THIS_YEAR": "שנה זו {year}",
+		"FILTER_CUSTOM_RANGE": "טווח מותאם אישית",
+		"CLEAR_FILTER": "נקה סינון",
+		"CLEAR": "נקה",
+		"APPLY_FILTER": "החל סינון",
+		"CREATE_NEW": "צור חדש",
+		"NO_RESULT": "אין תוצאות",
+		"NO_TEAM_MEMBERS_FOUND": "לא נמצאו חברי צוות",
+		"NO_TEAM_MEMBERS_FOUND_MESSAGE": "נסה להתאים את החיפוש או הסינון כדי למצוא את מה שאתה מחפש.",
+		"PICK_A_DATE": "בחר תאריך",
+		"THIS_WEEK": "השבוע",
+		"LAST_WEEK": "שבוע שעבר",
+		"THIS_MONTH": "החודש",
+		"LAST_MONTH": "חודש שעבר",
+		"LAST_TWO_WEEKS": "שבועיים אחרונים",
+		"DATE": "תאריך",
+		"WEEK": "שבוע",
+		"GROUP_BY": "קבץ לפי",
+		"DAILY_LIMIT": "הגבלה יומית",
+		"WEEKLY_LIMIT": "הגבלה שבועית",
+		"REPORTS": "דוחות",
+		"LEGEND": "מקרא",
+		"HOURS": "שעות",
+		"NOT_HOURS_WORKED": "שעות לא עבודה",
+		"VIEW": "צפה",
+		"VIEW_INFO": "צפה במידע",
+		"SOURCE": "מקור",
+		"CLIENT": "לקוח",
+		"NO_CLIENT": "אין לקוח",
+		"SCREENSHOTS": "צילומי מסך",
+		"TIME_LOG": "יומן זמן",
+		"TO_DO": "לבצע",
+		"MEMBERS_COUNT": "מספר חברים",
+		"REVIEW": "בְּחִינָה",
+		"ARCHIVE": "ארכיון",
+		"ARCHIVE_AT": "ארכוב בתאריך",
+		"RESTORE": "שחזר",
+		"HIDE": "הסתר",
+		"EXPORT": "ייצוא",
+		"PDF": "PDF",
+		"XLSX": "XLSX",
+		"PRODUCTIVE": "פרודוקטיבי",
+		"NEUTRAL": "נייטרלי",
+		"UNPRODUCTIVE": "לא פרודוקטיבי",
+		"ACTIVITIES": "פעילויות",
+		"DURATION": "משך זמן",
+		"PROGRESS": "התקדמות",
+		"EMPLOYEE": "עובד",
+		"NO_MEMBER_DATA": "אין נתוני חבר",
+		"NO_PROJECT_DATA": "אין נתוני פרויקט",
+		"NO_MEMBER": "אין חבר",
+		"DAILY": "יומי",
+		"WEEKLY": "שבועי",
+		"ITEMS_SELECTED": "{count} פריט(ים) נבחר(ו)",
+		"SELECT_ITEMS": "בחר פריטים"
+	},
+	"dashboard": {
+		"APPS_URLS_DASHBOARD": "לוח מחוונים אפליקציות וכתובות URL",
+		"TEAM_DASHBOARD": "לוח מחוונים של הצוות",
+		"PRODUCTIVITY_BREAKDOWN": "פירוט פרודוקטיביות עבור {month}",
+		"DAILY": "יומי",
+		"WEEKLY": "שבועי",
+		"MONTHLY": "חודשי"
+	},
+	"timeActivity": {
+		"TIME_AND_ACTIVITY": "זמן ופעילות",
+		"TOTAL_HOURS": "סך הכל שעות",
+		"AVERAGE_ACTIVITY": "פעילות ממוצעת",
+		"TOTAL_EARNINGS": "סך הכל רווחים",
+		"TRACKED_HOURS": "שעות מעוקבות",
+		"EARNINGS": "רווחים",
+		"ACTIVITY_LEVEL": "רמת פעילות",
+		"NO_ACTIVITY_DATA": "אין נתוני פעילות",
+		"NO_ACTIVITY_DATA_MESSAGE": "אין נתוני פעילות להצגה עבור התקופה הנבחרת.",
+		"START_TRACKING_MESSAGE": "התחל לעקוב אחר הזמן שלך כדי לראות את הנתונים כאן.",
+		"NO_ACTIVITY": "אין פעילות",
+		"UNNAMED_EMPLOYEE": "עובד ללא שם",
+		"NO_TIME_ACTIVITY": "אין פעילות זמן",
+		"HOURS_LABEL": "שעות:",
+		"EARNINGS_LABEL": "רווחים:",
+		"AVERAGE_ACTIVITY_LABEL": "פעילות ממוצעת:",
+		"MEMBER_HEADER": "חבר ↑",
+		"PROJECT_HEADER": "פרויקט ↑",
+		"TRACKED_HOURS_HEADER": "שעות מעוקבות ↑",
+		"EARNINGS_HEADER": "רווחים ↑",
+		"ACTIVITY_LEVEL_HEADER": "רמת פעילות ↑",
+		"SHOW_ENTRIES": "הצג {count}",
+		"SHOWING_ENTRIES": "מציג {start} עד {end} מתוך {total} רשומות",
+		"FIRST": "ראשון",
+		"PREVIOUS": "קודם",
+		"NEXT": "הבא",
+		"LAST": "אחרון",
+		"GROUP_BY": "קבץ לפי",
+		"DATE": "תאריך",
+		"VIEW": "תצוגה",
+		"HOURS_ON_DATE": "{hours} שעות ב-{date}"
 	},
 	"hotkeys": {
 		"HELP": "עזרה",
@@ -220,6 +463,15 @@
 		"ALERT_USER_DELETED_FROM_TEAM": "נמחקת מהקבוצה"
 	},
 	"pages": {
+		"timeLimitReport": {
+			"TIME_SPENT": "הזמן שהושקע",
+			"LIMIT": "מגבלה",
+			"PERCENTAGE_USED": "אחוז בשימוש",
+			"REMAINING": "נותר",
+			"GROUP_BY": "קבץ לפי",
+			"DAILY_LIMIT": "הגבלה יומית",
+			"WEEKLY_LIMIT": "הגבלה שבועית"
+		},
 		"home": {
 			"BREADCRUMB": "[\"לוח מחוונים\"]",
 			"SENT_EMAIL_VERIFICATION": "אימות קוד נשלח לאימייל שלך",
@@ -238,6 +490,112 @@
 		},
 		"kanban": {
 			"KANBAN_BOARD": "לוח Kanban"
+		},
+		"projects": {
+			"projectTitle": {
+				"PLURAL": "פרויקטים",
+				"SINGULAR": "פרויקט"
+			},
+			"CREATE_NEW_PROJECT": "צור פרויקט חדש",
+			"views": {
+				"LIST_VIEW": "תצוגת רשימה",
+				"GRID_VIEW": "תצוגת רשת"
+			},
+			"basicInformationForm": {
+				"formFields": {
+					"title": "כותרת הפרויקט",
+					"titlePlaceholder": "פרויקט לקוח #1...",
+					"description": "תיאור",
+					"datePickerPlaceholder": "בחר תאריך",
+					"websiteUrl": "כתובת אתר",
+					"websiteUrlPlaceholder": "https://example.com",
+					"projectThumbnail": "תמונה ממוזערת של הפרויקט",
+					"uploadPhoto": "העלה תמונה"
+				},
+				"errors": {
+					"titleRequired": "כותרת הפרויקט נדרשת.",
+					"titleLength": "כותרת הפרויקט חייבת להיות בין 3 ל-100 תווים.",
+					"invalidWebsiteUrl": "כתובת אתר לא חוקית.",
+					"fileSizeLimit": "גודל הקובץ חייב להיות קטן מ-5MB.",
+					"fileFormatLimit": "ניתן להעלות רק קבצי JPG ו-PNG.",
+					"startDateRequired": "תאריך התחלה נדרש.",
+					"endDateRequired": "תאריך סיום נדרש.",
+					"endDateAfterStart": "תאריך הסיום חייב להיות אחרי תאריך ההתחלה.",
+					"invalidUrl": "אנא הזן כתובת אתר חוקית.",
+					"uploadError": "משהו השתבש בעת העלאת תמונת הפרויקט, אנא נסה שוב!"
+				},
+				"common": {
+					"search": "חפש ...",
+					"typeNew": "הקלד חדש ...",
+					"addNew": "הוסף חדש",
+					"uploadingImage": "מעלה את תמונת הפרויקט"
+				}
+			},
+			"categorizationForm": {
+				"formFields": {
+					"labels": "תוויות",
+					"labelsPlaceholder": "בחר תוויות...",
+					"tags": "תגיות",
+					"tagsPlaceholder": "בחר תגיות...",
+					"colorCode": "קוד צבע"
+				}
+			},
+			"financialSettingsForm": {
+				"formFields": {
+					"budgetType": "סוג תקציב",
+					"budgetTypePlaceholder": "בחר סוג תקציב",
+					"budgetAmount": "סכום תקציב",
+					"budgetAmountPlaceholder": "10 000$...",
+					"currency": "בחירת מטבע",
+					"currencyPlaceholder": "בחר מטבע...",
+					"billing": "סוג חיוב",
+					"billingPlaceholder": "בחר מרווח..."
+				}
+			},
+			"teamAndRelationsForm": {
+				"formFields": {
+					"assignMembers": "הקצאת חברים ומנהלים",
+					"noMembers": "אין חברים או מנהלים",
+					"addMember": "הוסף חבר",
+					"selectMember": "בחר חבר...",
+					"selectRole": "בחר תפקיד...",
+					"relations": "קשרים",
+					"noRelations": "אין קשרים",
+					"addRelation": "הוסף קשר",
+					"selectProject": "בחר פרויקט...",
+					"selectRelationType": "בחר סוג קשר..."
+				}
+			},
+			"addOrEditModal": {
+				"steps": {
+					"createProject": "יצירת פרויקט",
+					"financialSettings": "הגדרות כספיות",
+					"categorization": "קטגוריזציה",
+					"teamAndRelations": "צוות וקשרים"
+				}
+			},
+			"deleteModal": {
+				"title": "למחוק את הנבחר?",
+				"description": "אתה עומד למחוק את הפרויקט הזה לצמיתות. לחץ על 'מחק' כדי לאשר את הפעולה"
+			},
+			"archiveModal": {
+				"title": "לארכב את {projectName}?",
+				"description": "{affectedTasksCount} משימות יושפעו מארכוב {projectName}."
+			},
+			"restoreModal": {
+				"title": "שחזור פרויקט",
+				"description": "האם אתה בטוח שברצונך לשחזר את {projectName}?"
+			},
+			"bulkActions": {
+				"bulkArchiveModal": {
+					"title": "ארכיון {projectsCount} פרויקטים",
+					"description": "האם אתה בטוח שברצונך לארכב"
+				},
+				"bulkRestoreModal": {
+					"title": "שחזור {projectsCount} פרויקטים",
+					"description": "האם אתה בטוח שברצונך לשחזר"
+				}
+			}
 		},
 		"profile": {
 			"BREADCRUMB": "[\"משימות חבר\"]",
@@ -274,7 +632,11 @@
 			"TASK_TITLE_CHARACTER_LIMIT_ERROR_TITLE": "לא יכולנו לעדכן את כותרת המשימה.",
 			"TASK_TITLE_CHARACTER_LIMIT_ERROR_DESCRIPTION": "כותרת משימה לא יכולה לעלות על 255 תווים.",
 			"TASK_IS_ALREADY_EPIC": "לא ניתן לשנות סוג משימה אפית.",
-			"TASK_HAS_PARENT": "לא ניתן לשנות סוג משימה מכיוון שלמשימה כבר יש הורה."
+			"TASK_HAS_PARENT": "לא ניתן לשנות סוג משימה מכיוון שלמשימה כבר יש הורה.",
+			"PROJECT": "פרויקט"
+		},
+		"taskStatus": {
+			"DELETE_STATUS_CONFIRMATION": "אתה עומד למחוק את המצב {statusName} המשמש במשימות פעילות; נא לאשר פעולה"
 		},
 		"auth": {
 			"SEND_CODE": "שלח קוד",
@@ -286,13 +648,19 @@
 			"INPUT_INVITE_CODE": "הכנס קוד הזמנה.",
 			"INPUT_INVITE_CODE_DESC": "הכנס את קוד ההזמנה ששלחנו לאימייל שלך.",
 			"INVALID_INVITE_CODE_MESSAGE": "קוד לאתקין",
-			"WELCOME_TEAMS": "ברוך הבא ל-Ever צוותים",
+			"WELCOME_TEAMS": "ברוך הבא ל-{appName}",
 			"COVER_TITLE": "עקוב אחר התקדמות העבודה של הצוותים שלך בזמן אמת!",
 			"COVER_DESCRIPTION": "ניהול עבודה וכוח עבודה הכל-באחד, ניהול זמן, מעקב אחר זמן, מעקב אחר פעילות, מעקב ומדדים של פרודוקטיביות, ניהול פרויקטים/משימות ובעיות, ארגונים וצוותים, אינטגרציות (GitHub, JIRA,...) ועוד!",
 			"LOGIN": "התחברות",
 			"SELECT_WORKSPACE": "בחר סביבת עבודה",
 			"ENTER_EMAIL": "הכנס אימייל",
-			"WORKSPACES_NOT_FOUND": "סביבות עבודה לא נמצאו"
+			"WORKSPACES_NOT_FOUND": "סביבות עבודה לא נמצאו",
+			"INVALID_CODE_TRY_AGAIN": "קוד לא תקין. אנא נסה שוב.",
+			"EMPTY_WORKSPACE_WARNING_TITLE": "סביבת עבודה זו אין לה צוותים",
+			"EMPTY_WORKSPACE_WARNING_MESSAGE": "תתבקש ליצור צוות לאחר ההתחברות.",
+			"NO_TEAMS_BADGE": "אין צוותים",
+			"TEAM_COUNT_SINGULAR": "צוות",
+			"TEAM_COUNT_PLURAL": "צוותים"
 		},
 		"authPasscode": {
 			"HEADING_TITLE": "הצטרף לצוות קיים",
@@ -316,6 +684,7 @@
 			"HEADING_TITLE": "צור צוות חדש",
 			"HEADING_DESCRIPTION": "אנא הכנס את פרטי הצוות שלך כדי ליצור צוות חדש.",
 			"LOADING_TEXT": "אנחנו עכשיו יוצרים את סביבת העבודה החדשה שלך, רגע קטן...",
+			"LOADING_WORKSPACE": "אנחנו טוענים את סביבת העבודה, רגע קטן...",
 			"REDIRECT_TO_WORSPACE_LOADING": "מכוון מחדש לחלל העבודה שלך",
 			"VERIFY_EMAIL_LOADING_TEXT": "אנחנו מאמתים את האימייל שלך, רגע קטן...",
 			"INPUT_TEAM_NAME": "הכנס את שם הצוות שלך",
@@ -352,7 +721,7 @@
 			"TEAM_NAME": "שם צוות",
 			"TEAM_TYPE": "סוג צוות",
 			"TIME_TRACKING": "מעקב זמן",
-			"REQUIRE_PLAN_TO_TRACK": "דרוש תוכנית למעקב",
+			"ENFORCE_PLAN": "אכוף את התוכנית",
 			"ADD_NEW_MEMBER": "הוסף חבר חדש",
 			"MANAGE_ASSIGNEES": "נהל מוקצים",
 			"SEARCH_MEMBER": "חפש חבר",
@@ -420,7 +789,8 @@
 			"VERSIONS": "גרסאות",
 			"LIST_OF_VERSONS": "רשימת גרסאות",
 			"ISSUETYPE": "סוגי בעיות",
-			"DEFAULT_ISSUE_TYPE": "Default Issue Type",
+			"DEFAULT_ISSUE_TYPE": "סוג ברירת מחדל של בעיה",
+			"NO_DEFAULT_ISSUE_TYPE": "אין סוג ברירת מחדל של בעיה",
 			"LIST_OF_ISSUES": "רשימת בעיות",
 			"RELATED_ISSUE_TYPE": "סוגי בעיות קשורות",
 			"LIST_OF_RELATED_TYPE": "רשימת סוגים קשורים",
@@ -445,7 +815,9 @@
 			"ROLES_POSITIONS_CHANGE": "שינוי תפקידים/תחנות",
 			"VIEW_DETAILS": "צפה בפרטים",
 			"NO_INVITATIONS": "אין הזמנות כרגע!",
-			"NO_MEMBERS": "אין חברים כרגע!"
+			"NO_MEMBERS": "אין חברים כרגע!",
+			"GO_TO_PERSONAL_SETTINGS": "עבור להגדרות האישיות",
+			"SHARE_MEMBERS_PROFILE_VIEWS": "שתף תצוגות פרופיל של חברים"
 		},
 		"invite": {
 			"HEADING_TITLE": "הזמן חבר לצוות שלך",
@@ -461,6 +833,25 @@
 				"POSITION": "תפקיד",
 				"DATE_AND_TIME_REQUEST": "תאריך ושעת בקשה",
 				"CV_OR_ATTACHMENT": "קורות חיים / קובץ מצורף"
+			},
+			"acceptInvite": {
+				"ACCEPT_INVITATION_TO_TEAM": "קבל הזמנה לצוות {team}",
+				"USER_DETAILS": "פרטי משתמש",
+				"COMPLETE_REGISTRATION": "השלם את הרישום שלך {userEmail}",
+				"messages": {
+					"INVALID_INVITATION": {
+						"TITLE": "הזמנה זו אינה תקפה יותר",
+						"DESCRIPTION": "אנא צור קשר עם מנהל מרחב העבודה כדי לבקש חדשה. או שהזנת URL שגוי או שההזמנה פגה"
+					},
+					"WORKSPACE_NOT_EXIST": {
+						"TITLE": "מרחב העבודה הזה כבר לא קיים",
+						"DESCRIPTION": "אנא צור קשר עם מנהל מרחב העבודה כדי לבקש חדש"
+					}
+				},
+				"buttons": {
+					"RETURN_TO_DASHBOARD": "חזור ללוח הבקרה",
+					"CREATE_NEW_WORKSPACE": "צור מרחב עבודה חדש"
+				}
 			}
 		},
 		"permissions": {
@@ -478,8 +869,10 @@
 			"LINK_LABEL": "לך לדף הבית"
 		},
 		"offline": {
-			"HEADING_TITLE": "רשת מנותקת!",
-			"HEADING_DESCRIPTION": "אתה לא מחובר כרגע, בבקשה בדוק את חיבור האינטרנט שלך..."
+			"HEADING_TITLE": "החיבור נותק!",
+			"HEADING_SUB_DESCRIPTION": "אופס, איבדנו אותך. אל דאגה, הזמן שלך עדיין עוקב.",
+			"HEADING_DESCRIPTION": "תוכל להמשיך לעבוד באפליקציית האינטרנט לאחר שחיבורך ישוחזר.",
+			"STATUS_NETWORK": "לא מקוון!"
 		},
 		"error": {
 			"TITLE": "שגיאה",
@@ -489,17 +882,53 @@
 		"maintenance": {
 			"HEADING_TITLE": "אנחנו בשלבי תחזוקה ",
 			"HEADING_DESCRIPTION": "אנו מעדכנים כעת את האתר שלנו כדי לשרת אותך טוב יותר. אנא בדוק שוב מאוחר יותר."
+		},
+		"timesheet": {
+			"TIMESHEET_TITLE": "דוח שעות",
+			"TIMESHEET_VIEW_DETAILS": "ראה פרטים",
+			"TIMESHEET_ACTION_APPROVE_SELECTED": "אשר נבחרים",
+			"TIMESHEET_ACTION_REJECT_SELECTED": "דחה נבחרים",
+			"TIMESHEET_ACTION_DELETE_SELECTED": "מחק נבחרים",
+			"HEADING_DESCRIPTION": "זהו לוח הבקרה האישי שלך לדוח שעות, שמראה לך מה דורש את תשומת הלב שלך עכשיו.",
+			"GREETINGS": {
+				"GOOD_MORNING": "בוקר טוב",
+				"GOOD_AFTERNOON": "אחר הצהריים טובים",
+				"GOOD_EVENING": "ערב טוב"
+			},
+			"VIEWS": {
+				"LIST": "תצוגת רשימה",
+				"CALENDAR": "תצוגת לוח שנה"
+			},
+			"BILLABLE": {
+				"YES": "כן",
+				"NO": "לא",
+				"BILLABLE": "חיוב"
+			},
+			"LOADING": "טוען נתוני רשומת זמן...",
+			"NO_ENTRIES_FOUND": "לא נמצאו רשומות זמן",
+			"YOU_ARE_ABOUT_TO_REJECT_ENTRY": "אתה עומד לדחות את הרשומה הנבחרת, האם ברצונך להמשיך?",
+			"ALL_TASKS": "כל המשימות",
+			"PENDING": "ממתין",
+			"APPROVED": "מאושר",
+			"IN_REVIEW": "בבדיקה",
+			"DRAFT": "טיוטה",
+			"REJECTED": "נדחה"
 		}
 	},
 	"timer": {
-		"ACTIVE": "פעיל",
-		"APPS": "אפליקציות",
-		"ARCHIVED": "ארכיון",
 		"START_TIMER": "אנא בחר או צור משימה חדשה כדי להתחיל לעקוב אחר הזמן או ליצור תוכנית",
+		"ALREADY_TRACKING_MESSAGE": "אתה כבר עוקב אחר הזמן בכרטיסייה או במכשיר אחר.",
+		"TASK_CLOSED": "המשימה סגורה",
+		"STARTING_TIMER": "הפעלת טיימר...",
+		"TIMER_STARTED": "טיימר הופעל בהצלחה",
+		"TIMER_START_FAILED": "כישלון בהפעלת טיימר",
 		"TEAM_SWITCH": {
 			"STOPPED_TIMER_TOAST_TITLE": "טיימר הופסק",
 			"STOPPED_TIMER_TOAST_DESCRIPTION": "הטיימר הופסק בגלל מעבר צוות"
 		},
+		"ACTIVE": "פעיל",
+		"APPS": "אפליקציות",
+		"ARCHIVED": "ארכיון",
 		"INACTIVE": "לא פעיל",
 		"KEYBOARD": "מקלדת",
 		"MOUSE": "עכבר",
@@ -531,11 +960,15 @@
 			"WORK_TIME_PLANNED_PLACEHOLDER": "זמן עבודה מתוכנן להיום",
 			"TASKS_WITH_NO_ESTIMATIONS": "משימות בלי הערכת זמן",
 			"START_WORKING_BUTTON": "התחל לעבוד",
+			"TIMER_RUNNING": "הטיימר כבר פועל",
 			"WARNING_PLAN_ESTIMATION": "נא לתקן את שעות העבודה המתוכננות או להעריך מחדש את המשימות"
-		}
+		},
+		"VISITED_SITES": "אתרים שביקרת בהם",
+		"NO_VISITED_SITE_MESSAGE": "אין אתרים שביקרת בהם"
 	},
 	"task": {
 		"TITLE": "משימה",
+		"TITLE_PLURAL": "משימות",
 		"ASSIGN_NEW_TASK": "הקצה משימה חדשה",
 		"ASSIGNED_BY": "הוקצה על ידי",
 		"NO_ONE_FOR_TASK": "אף אחד לא הוקצה למשימה זו",
@@ -553,7 +986,13 @@
 			"WORKED_DESCRIPTION": "לשונית זו מציגה את כל המשימות שהתחלת לעבוד עליהן",
 			"ASSIGNED_DESCRIPTION": "לשונית זו מציגה את כל המשימות שהוקצו לך",
 			"UNASSIGNED_DESCRIPTION": "לשונית זו מציגה את כל המשימות שלא הוקצו לך",
-			"NO_TASK_USER_ASSIGNED": "אף אחד לא הוקצה למשימה הזאת"
+			"NO_TASK_USER_ASSIGNED": "אף אחד לא הוקצה למשימה הזאת",
+			"DAILYPLAN_DESCRIPTION": "כרטיסייה זו מציגה את כל המשימות המתוכננות שלך",
+			"TODAY_TASKS": "משימות היום",
+			"FUTURE_TASKS": "משימות עתידיות",
+			"PAST_TASKS": "משימות קודמות",
+			"ALL_TASKS": "כל המשימות",
+			"OUTSTANDING": "ממתין"
 		},
 		"taskTableHead": {
 			"TASK_NAME": "שם",
@@ -572,14 +1011,67 @@
 			"TOTAL_WORKED_TODAY_HEADER_TOOLTIP": "כמה שעות עבד העובד בסך הכול והיום על המשימה",
 			"WORKED_ON_TASK_HEADER_TOOLTIP": "כמה שעות עבד העובד היום בכל המשימות לצוות שנבחר"
 		},
-		"CONFIRM_CLOSE_TASK": "אנא אשר אם ברצונך לסגור את המשימה"
+		"teamMemberTableHead": {
+			"TEAM_MEMBER": "חבר צוות",
+			"TASK": "משימה",
+			"WORKED_ON_TASK": "עבד על משימה",
+			"ESTIMATE": "הערכה",
+			"ACTION": "פעולה"
+		},
+		"CONFIRM_CLOSE_TASK": "אנא אשר אם ברצונך לסגור את המשימה",
+		"toastMessages": {
+			"TASK_UNASSIGNED": "משימה לא הוקצתה",
+			"TASK_ASSIGNED": "המשימה הוקצתה בהצלחה",
+			"TASK_ADDED_TO_FAVORITES": "המשימה הוספה למועדפים",
+			"TASK_REMOVED_FROM_FAVORITES": "המשימה הוסרה ממועדפים",
+			"TASK_PLANNED_FOR_TODAY": "המשימה תוכננה להיום",
+			"TASK_PLANNED_FOR_TOMORROW": "המשימה תוכננה למחר",
+			"TASK_PLANNED_FOR_DATE": "המשימה תוכננה לתאריך נבחר",
+			"TASK_PLAN_FAILED": "נכשל לתכנן את המשימה. אנא נסה שוב.",
+			"TASK_ASSIGNMENT_FAILED": "נכשל להקצות/להסיר את המשימה. אנא נסה שוב.",
+			"TASK_FAVORITE_FAILED": "נכשל לעדכן את המועדפים. אנא נסה שוב.",
+			"FAVORITE_ITEM_CREATED_SUCCESSFULLY": "פריט מועדף נוצר בהצלחה",
+			"FAVORITE_ITEM_DELETED_SUCCESSFULLY": "פריט מועדף נמחק בהצלחה"
+		}
 	},
 	"dailyPlan": {
 		"PLAN_FOR_TODAY": "תוכנית להיום",
+		"TASK_TIME": "זמן משימה",
+		"TOTAL_TODAY": "סך הכול היום",
 		"PLAN_FOR_TOMORROW": "תוכנית למחר",
 		"PLAN_FOR_SOME_DAY": "תוכנית ליום כלשהו",
 		"ADD_TASK_TO_PLAN": "הוסף משימה זו לתוכנית",
-		"REMOVE_FROM_THIS_PLAN": "הסר מתוכנית זו"
+		"REMOVE_FROM_THIS_PLAN": "הסר מתוכנית זו",
+		"CREATE_A_PLAN_FOR_TODAY": "צור תוכנית להיום",
+		"TODAY_PLAN_SUB_TITLE": "אין תוכנית להיום",
+		"NO_TASK_PLANNED": "אין משימה מתוכננת",
+		"NO_TASK_PLANNED_TODAY": "אין משימה מתוכננת להיום",
+		"PLANNED_TIME": "זמן מתוכנן",
+		"ESTIMATED_TIME": "זמן משוער",
+		"TOTAL_TIME_WORKED": "זמן עבודה כולל",
+		"COMPLETED_TASKS": "משימות שהושלמו",
+		"READY": "מוכן",
+		"LEFT": "נותר",
+		"COMPLETION": "השלמה",
+		"PLANNED_TASKS": "משימה מתוכננת",
+		"ESTIMATED": "משוער",
+		"TOTAL_ESTIMATED": "הערכה כוללת",
+		"TOTAL_TASK": "סך כל המשימות",
+		"DAILY_PLAN_DESCRIPTION": "'תוכנית יומית' עוזרת לארגן את תהליך העבודה להשגת התוצאות הטובות ביותר",
+		"SUGGESTS_TO_ADD_TASK_TO_TODAY_PLAN": "משימה זו לא תוכננה עבור התוכנית של היום. האם תרצה להוסיף לתוכנית?",
+		"planned_tasks_popup": {
+			"warning": {
+				"PLANNED_TIME": "אנא הוסף זמן מתוכנן",
+				"TASKS_ESTIMATION": "אנא הערך את כל המשימות",
+				"OPTIMIZE_PLAN": "הזמן הכולל המשוער חורג מהזמן המתוכנן, אנא מיטב את התוכנית שלך",
+				"PLAN_MORE_TASKS": "אנא הוסף עוד משימות לתוכנית",
+				"PLEASE_ADD_TASKS": "אנא הוסף משימות"
+			}
+		},
+		"chang_active_task_popup": {
+			"TITLE": "שנה משימה פעילה",
+			"MESSAGE": "אתה עומד להתחיל לעבוד על התוכנית של היום {defaultPlannedTask}, אבל עדיין יש לך משימה פעילה {activeTask}"
+		}
 	},
 	"form": {
 		"NAME_PLACEHOLDER": "הכנס את השם שלך",
@@ -587,12 +1079,14 @@
 		"LAST_NAME_PLACEHOLDER": "שם משפחה",
 		"EMAIL_PLACEHOLDER": "הכנס כתובת אימייל",
 		"PASSWORD_PLACEHOLDER": "הכנס את הסיסמה שלך",
+		"CONFIRM_PASSWORD_PLACEHOLDER": "אשר את הסיסמה שלך",
 		"PHONE_PLACEHOLDER": "מספר טלפון",
 		"ISSUE_NAME_PLACEHOLDER": "שם בעיה",
 		"TEAM_NAME_PLACEHOLDER": "אנא הכנס את שם הצוות שלך",
 		"TASK_INPUT_PLACEHOLDER": "על מה אתה עובד?",
 		"TEAM_MEMBER_NAME_PLACEHOLDER": "שם חבר צוות",
 		"TEAM_MEMBER_EMAIL_PLACEHOLDER": "כתובת אימייל של חבר צוות",
+		"TEAM_MEMBER_ROLE": "תפקיד חבר צוות",
 		"COMPLETION_DESCRIPTION": "כתוב תיאור",
 		"UPLOAD_FILES": "העלה קבצים",
 		"ATTACHMENT_FILE": "קבצים מצורפים",
@@ -600,16 +1094,18 @@
 		"SET_THEME": "קבע ערכת עיצוב",
 		"CHANGE_AVATAR": "שנה אווטר",
 		"SELECT_TEAM_SIZE": "בחר גודל צוות",
-		"INVALID_ALLOWED_CHARACTER": "ערך לא חוקי עבור allowedCharacters. השתמש ב- alpha, numeric, או alphanumeric"
+		"INVALID_ALLOWED_CHARACTER": "ערך לא חוקי עבור allowedCharacters. השתמש ב- alpha, numeric, או alphanumeric",
+		"AGREE_TO": "מסכים ל"
 	},
 	"layout": {
 		"footer": {
 			"RIGHTS_RESERVED": "כל הזכויות שמורות.",
 			"COPY_RIGHT1": "© {date}-היום,",
-			"COPY_RIGHT2": "Ever Teams",
+			"COPY_RIGHT2": "{appName}",
 			"COPY_RIGHT4": "Ever Co.",
 			"COMPANY_NAME": "Ever Co. LTD.",
 			"TERMS": "תנאי שימוש",
+			"TERMS_AND_CONDITIONS": "תנאים והגבלות",
 			"PRIVACY_POLICY": "מדיניות פרטיות",
 			"COOKIES": "מדיניות עוגיות",
 			"BY": "על ידי"
@@ -620,7 +1116,9 @@
 		"ERROR_WHILE_VERIFY_CODE": "שגיאה באימות קוד.",
 		"LENGTH_NUMBER_ERROR": "אורך צריך להיות מספר וגדול מ-0",
 		"INVALID_ALLOWED_CHARACTER": "ערך לא חוקי עבור allowedCharacters. השתמש ב- alpha, numeric, או alphanumeric",
-		"VALID_EMAIL": "אנא הכנס אימייל חוקי"
+		"VALID_EMAIL": "אנא הכנס אימייל חוקי",
+		"SELECT_ROLE": "אנא בחר תפקיד",
+		"PASSWORDS_DO_NOT_MATCH": "הסיסמאות אינן תואמות"
 	},
 	"placeholders": {
 		"ENTER_TO_VALIDATE": "לחץ Enter כדי לאמת"
@@ -639,5 +1137,30 @@
 			"TEAM": "צוות",
 			"SETTINGS": "הגדרות"
 		}
+	},
+	"manualTime": {
+		"ADDED_HOURS": "שעות נוספות",
+		"DATE": "תַאֲרִיך",
+		"PICK_A_DATE": "בחר תאריך",
+		"START_TIME": "שעת התחלה",
+		"END_TIME": "שעת סיום",
+		"TEAM": "צוות",
+		"EMPLOYEE": "עוֹבֵד",
+		"TASK": "מְשִׂימָה",
+		"DESCRIPTION": "תיאור",
+		"OPTIONAL": "אופציונאלי",
+		"REASON": "סִיבָּה",
+		"reasons": {
+			"DEFAULT": "רק זמן ידני",
+			"LOST_ELECTRICITY": "הפסקת חשמל",
+			"LOST_INTERNET": "אובדן אינטרנט",
+			"FORGOT_TO_START_TIMER": "שכחתי להפעיל את הטיימר",
+			"ERROR": "שגיאה",
+			"UNPLANNED_WORK": "עבודה לא מתוכננת",
+			"TESTED_TIMER": "טיימר נבדק"
+		}
+	},
+	"timeSlot": {
+		"DELETE_MESSAGE": "האם אתה בטוח שברצונך למחוק את פרק הזמן הזה?"
 	}
 }

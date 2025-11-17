@@ -1,15 +1,16 @@
 /* eslint-disable no-case-declarations */
-import { MyInvitationActionEnum } from '@app/interfaces';
-import { authenticatedGuard } from '@app/services/server/guards/authenticated-guard-app';
+import { authenticatedGuard } from '@/core/services/server/guards/authenticated-guard-app';
 import {
-	getTeamInvitationsRequest,
+	getAllTeamInvitationsRequest,
 	removeTeamInvitationsRequest,
 	getMyInvitationsRequest,
 	acceptRejectMyInvitationsRequest
-} from '@app/services/server/requests';
+} from '@/core/services/server/requests';
+import { EInviteAction } from '@/core/types/generics/enums/invite';
 import { NextResponse } from 'next/server';
 
-export async function GET(req: Request, { params }: { params: { id: string } }) {
+export async function GET(req: Request, props: { params: Promise<{ id: string }> }) {
+	const params = await props.params;
 	const res = new NextResponse();
 	if (!params.id) {
 		return NextResponse.json({}, { status: 400 });
@@ -18,12 +19,13 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
 	const { $res, user, access_token, tenantId } = await authenticatedGuard(req, res);
 	if (!user) return NextResponse.json({}, { status: 401 });
 
-	const { data } = await getMyInvitationsRequest(tenantId, access_token);
+	const { data } = await getMyInvitationsRequest(tenantId || '', access_token || '');
 
 	return $res(data);
 }
 
-export async function DELETE(req: Request, { params }: { params: { id: string } }) {
+export async function DELETE(req: Request, props: { params: Promise<{ id: string }> }) {
+	const params = await props.params;
 	const res = new NextResponse();
 	const invitationId = params.id;
 
@@ -35,25 +37,26 @@ export async function DELETE(req: Request, { params }: { params: { id: string } 
 	if (!user) return NextResponse.json({}, { status: 401 });
 
 	await removeTeamInvitationsRequest({
-		bearer_token: access_token,
-		tenantId: tenantId,
+		bearer_token: access_token || '',
+		tenantId: tenantId || '',
 		invitationId
 	});
 
-	const { data } = await getTeamInvitationsRequest(
+	// WORKAROUND: Use combined request to get all invitations (EMPLOYEE + non-EMPLOYEE)
+	const { data } = await getAllTeamInvitationsRequest(
 		{
-			tenantId,
-			teamId,
-			organizationId,
-			role: 'EMPLOYEE'
+			tenantId: tenantId || '',
+			teamId: teamId || '',
+			organizationId: organizationId || ''
 		},
-		access_token
+		access_token || ''
 	);
 
 	return $res(data);
 }
 
-export async function PUT(req: Request, { params }: { params: { id: string } }) {
+export async function PUT(req: Request, props: { params: Promise<{ id: string }> }) {
+	const params = await props.params;
 	const res = new NextResponse();
 	const { $res, user, access_token, tenantId } = await authenticatedGuard(req, res);
 	if (!user) return NextResponse.json({}, { status: 401 });
@@ -72,10 +75,10 @@ export async function PUT(req: Request, { params }: { params: { id: string } }) 
 	}
 
 	const response = await acceptRejectMyInvitationsRequest(
-		tenantId,
-		access_token,
+		tenantId || '',
+		access_token || '',
 		invitationId,
-		action as MyInvitationActionEnum
+		action as EInviteAction
 	);
 
 	return $res(response.data);

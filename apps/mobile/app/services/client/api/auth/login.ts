@@ -1,5 +1,5 @@
 /* eslint-disable no-void */
-import { generateToken } from '../../../../helpers/generate-token';
+import generateSecureToken from '../../../../helpers/generate-secure-token';
 import { authFormValidate } from '../../../../helpers/validations';
 import { ILoginDataAPI, ILoginResponse } from '../../../interfaces/IAuthentication';
 import { loginUserRequest, verifyAuthCodeRequest } from '../../requests/auth';
@@ -57,7 +57,7 @@ export async function login(params: ILoginDataAPI) {
 		 */
 	} else {
 		// generate a random password
-		const password = '123456' || generateToken(8);
+		const password = '123456' + await generateSecureToken(6);
 		const email = inviteResponse.data.email;
 		const names = inviteResponse.data.fullName.split(' ');
 
@@ -119,7 +119,7 @@ export async function login(params: ILoginDataAPI) {
 			response: {
 				status: 400,
 				errors: {
-					email: 'Your account is not yet ready to be used on the Ever Teams Platform'
+					email: 'Your account isn’t fully set up yet'
 				}
 			}
 		};

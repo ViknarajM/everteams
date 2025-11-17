@@ -1,5 +1,5 @@
-import { authenticatedGuard } from '@app/services/server/guards/authenticated-guard-app';
-import { getTimerStatusRequest, syncTimeSlotRequest } from '@app/services/server/requests';
+import { authenticatedGuard } from '@/core/services/server/guards/authenticated-guard-app';
+import { getTimerStatusRequest, syncTimeSlotRequest } from '@/core/services/server/requests';
 import { NextResponse } from 'next/server';
 
 export async function POST(req: Request) {
@@ -15,7 +15,7 @@ export async function POST(req: Request) {
 			organizationId,
 			logType: 'TRACKED',
 			source,
-			employeeId: user.employee.id,
+			employeeId: user.employee?.id,
 			duration: 5
 		},
 		access_token

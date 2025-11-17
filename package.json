@@ -24,18 +24,27 @@
 		"ng:ci": "cross-env NODE_ENV=production NODE_OPTIONS=--max_old_space_size=7000 yarn nx",
 		"config": "yarn ts-node ./.scripts/configure.ts",
 		"config:dev": "yarn run config -- --environment=dev",
+		"knip:web": "cd apps/web && yarn run knip",
 		"config:prod": "yarn run config -- --environment=prod",
 		"start": "yarn build && yarn concurrently --raw --kill-others \"yarn start:web\"",
 		"start:prod": "yarn build && yarn concurrently --raw --kill-others \"yarn start:web:prod\"",
-		"start:web": "cd apps/web && yarn run start",
-		"start:web:dev": "cd apps/web && yarn run dev",
+		"start:web": "turbo start --filter=@ever-teams/web",
+		"build:services": "turbo build --filter=@ever-teams/services",
+		"build:types": "turbo build --filter=@ever-teams/types",
+		"build:constants": "turbo build --filter=@ever-teams/constants",
+		"build:ui": "turbo build --filter=@ever-teams/ui",
+		"build:hooks": "turbo build --filter=@ever-teams/hooks",
+		"build:utils": "turbo build --filter=@ever-teams/utils",
+		"start:web:dev": "turbo dev --filter=@ever-teams/web",
+		"dev:web": "yarn build:services && yarn build:types && yarn build:constants && yarn build:ui && yarn build:hooks && yarn build:utils && turbo dev --filter=@ever-teams/web",
+		"dev:playground": "turbo dev --filter=@ever-teams/playground",
 		"start:web:forever": "yarn run config:dev && forever start ng serve web --disable-host-check --host 0.0.0.0",
 		"start:web:pm2": "cross-env NODE_ENV=development NODE_OPTIONS=--max_old_space_size=4096 yarn build:web && yarn ts-node ./apps/web/src/pm2bootstrap.ts",
 		"start:web:prod": "yarn run config:prod && yarn ng serve web --configuration production --disable-host-check --host 0.0.0.0 --prod",
 		"bootstrap": "yarn install && yarn lerna bootstrap",
 		"prebuild": "rimraf dist coverage",
-		"build": "yarn build:web && yarn build:mobile && yarn build:extensions",
-		"build:web": "cd apps/web && yarn run build",
+		"build": "turbo build",
+		"build:web": "turbo build --filter=@ever-teams/web",
 		"build:mobile": "cd apps/mobile && yarn install && yarn run build",
 		"build:extensions": "cd apps/extensions && yarn install && yarn run build",
 		"commit": "git-cz",
@@ -80,18 +89,27 @@
 		"postinstall.web": "yarn node tools/web/postinstall",
 		"spell": "cspell . --config .cspell.json",
 		"spellcheck": "cspell .",
-		"dev:server-web": "yarn build:web:desktop && yarn run prepare:server-web && yarn copy:build:web && yarn run start:server-web",
-		"build:web:desktop": "cross-env NEXT_BUILD_OUTPUT_TYPE=standalone NEXT_SHARP_PATH=/temp/node_modules/sharp yarn build:web",
-		"copy:build:web": "pwd && cp -r  apps/web/.next/standalone apps/server-web/release/app/dist && cp -r apps/web/.next/static apps/server-web/release/app/dist/standalone/apps/web/.next && cp -r apps/web/public apps/server-web/release/app/dist/standalone/apps/web/",
+		"config:electron": "yarn ts-node ./.scripts/electron.env.ts",
+		"config:electron:web:build": "yarn ts-node ./.scripts/configure.electron.ts",
+		"pack": "yarn ts-node .scripts/electron-package-utils/package-util.ts",
+		"pack:server-web": "yarn run pack --desktop=server-web",
+		"config:server-web": "yarn run config:electron -- --environment=prod --desktop=server-web",
+		"dev:server-web": "cross-env NODE_ENV=production yarn prepare:config:server-web && yarn build:web:desktop && yarn run prepare:server-web && yarn copy:build:web && yarn run start:server-web",
+		"build:web:desktop": "yarn config:electron:web:build -- --type=constant && cross-env NEXT_PUBLIC_IS_DESKTOP_APP=true NEXT_BUILD_OUTPUT_TYPE=standalone NEXT_SHARP_PATH=/tmp/node_modules/sharp yarn build:web",
+		"copy:build:web": "yarn ts-node .scripts/copy-web-build.ts && yarn config:electron:web:build -- --type=server",
 		"start:server-web": "cd apps/server-web && yarn run start",
+		"postinstall:electron": "cd apps/server-web && yarn run postinstall",
 		"prepare:server-web": "cd apps/server-web && yarn run prepare:electron && yarn run build",
 		"pack:server-web:mac": "cd apps/server-web && yarn run pack:mac",
 		"pack:server-web:win": "cd apps/server-web && yarn run pack:win",
 		"pack:server-web:linux": "cd apps/server-web && yarn run pack:linux",
-		"build:server-web": "yarn build:web:desktop && yarn prepare:server-web && yarn run copy:build:web",
+		"build:server-web": "yarn prepare:config:server-web && yarn build:web:desktop && yarn prepare:server-web && yarn run copy:build:web && yarn postinstall:electron",
 		"package:server-web:mac": "yarn build:server-web && yarn pack:server-web:mac",
 		"package:server-web:win": "yarn build:server-web && yarn pack:server-web:win",
 		"package:server-web:linux": "yarn build:server-web && yarn pack:server-web:linux",
+		"generate:icons": "yarn ts-node .scripts/icon-utils/icon-factory.ts",
+		"generate:icons:server-web": "yarn run generate:icons --desktop=server-web",
+		"prepare:config:server-web": "cross-env NODE_ENV=production yarn config:server-web && yarn pack:server-web && yarn generate:icons:server-web",
 		"build:web-server:linux:release": "cross-env NODE_ENV=production NODE_OPTIONS=--max-old-space-size=12288 yarn build:server-web && yarn pack:server-web:linux",
 		"build:web-server:linux:release:gh": "cross-env NODE_ENV=production NODE_OPTIONS=--max-old-space-size=30000 yarn build:server-web && yarn pack:server-web:linux",
 		"build:web-server:mac:release": "cross-env NODE_ENV=production NODE_OPTIONS=--max-old-space-size=12288 yarn build:server-web && yarn pack:server-web:mac",
@@ -106,7 +124,22 @@
 	"commitlint": {
 		"extends": [
 			"@commitlint/config-conventional"
-		]
+		],
+		"rules": {
+			"type-enum": [
+				2,
+				"always",
+				[
+					"feat",
+					"fix",
+					"test",
+					"build",
+					"refactor",
+					"docs",
+					"chore"
+				]
+			]
+		}
 	},
 	"husky": {
 		"hooks": {
@@ -115,7 +148,10 @@
 		}
 	},
 	"lint-staged": {
-		"./apps/web/**/*.tsx": "eslint --fix"
+		"./apps/web/**/*.{ts,tsx,css,js,jsx,md}": [
+			"eslint --fix",
+			"prettier --write --config \"apps/web/.prettierrc\""
+		]
 	},
 	"release": {
 		"verifyConditions": [
@@ -141,17 +177,25 @@
 		"packages": [
 			"apps/web",
 			"apps/server-web",
+			"apps/playground",
 			"packages/*",
 			"libs/*",
 			"tools"
 		],
 		"nohoist": []
 	},
-	"resolutions": {},
+	"resolutions": {
+		"react": "19.2.0",
+		"react-dom": "19.2.0",
+		"@types/react": "19.2.2",
+		"@types/react-dom": "19.2.2"
+	},
 	"dependencies": {
 		"@lexical/react": "^0.8.0",
-		"dotenv": "^16.0.3",
+		"dotenv": "^16.4.5",
 		"lexical": "^0.8.0",
+		"react-phone-number-input": "^3.4.12",
+		"sharp": "^0.33.4",
 		"yargs": "^17.5.0"
 	},
 	"devDependencies": {
@@ -164,6 +208,8 @@
 		"@cucumber/cucumber-expressions": "^16.0.1",
 		"@cucumber/gherkin": "^25.0.2",
 		"@cypress/browserify-preprocessor": "^3.0.2",
+		"@ever-teams/types": "*",
+		"@hapi/shot": "^6.0.1",
 		"@lerna/legacy-package-management": "^8.1.2",
 		"@next/eslint-plugin-next": "^13.0.5",
 		"@nx/cypress": "^16.7.4",
@@ -183,6 +229,7 @@
 		"@semantic-release/github": "^9.2.6",
 		"@semantic-release/npm": "^11.0.0",
 		"@types/detox": "^18.1.0",
+		"@types/electron": "^1.6.10",
 		"@types/node": "^20.12.2",
 		"@types/yargs": "^17.0.32",
 		"@typescript-eslint/eslint-plugin": "5.60.1",
@@ -205,11 +252,13 @@
 		"eslint-plugin-prettier": "^4.2.1",
 		"eslint-plugin-react": "^7.31.8",
 		"husky": "^9.0.11",
+		"jimp": "^0.22.7",
 		"lerna": "^8.1.2",
 		"lerna-changelog": "^2.2.0",
 		"lint-staged": "^10.4.0",
 		"nx": "16.7.4",
 		"nx-cloud": "16.3.0",
+		"png-to-ico": "^2.1.8",
 		"prettier": "^3.2.5",
 		"prettier-eslint-cli": "^8.0.1",
 		"pretty-quick": "^4.0.0",
@@ -217,7 +266,8 @@
 		"semantic-release": "^22.0.12",
 		"simple-git": "^3.20.0",
 		"ts-node": "^10.9.2",
-		"@types/electron": "^1.6.10"
+		"yaml": "^2.8.1",
+		"turbo": "^2.5.5"
 	},
 	"overrides": {
 		"prebuild": {
@@ -228,10 +278,12 @@
 		},
 		"twing": {
 			"locutus": "2.0.30"
-		}
+		},
+		"@babel/traverse": ">=7.23.2",
+		"vue": ">=3.4.0"
 	},
 	"engines": {
-		"node": ">=20.11.0",
+		"node": ">=20.x.x <=22.x.x",
 		"yarn": ">=1.13.0"
 	},
 	"prettier": {
@@ -261,5 +313,6 @@
 			}
 		]
 	},
-	"snyk": true
+	"snyk": true,
+	"packageManager": "yarn@1.22.21+sha1.1959a18351b811cdeedbd484a8f86c3cc3bbaf72"
 }

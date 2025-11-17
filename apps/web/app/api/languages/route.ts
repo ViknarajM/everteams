@@ -1,5 +1,5 @@
-import { authenticatedGuard } from '@app/services/server/guards/authenticated-guard-app';
-import { getLanguageListRequest } from '@app/services/server/requests';
+import { authenticatedGuard } from '@/core/services/server/guards/authenticated-guard-app';
+import { getLanguageListRequest } from '@/core/services/server/requests';
 import { NextResponse } from 'next/server';
 
 export async function GET(req: Request) {
@@ -9,7 +9,7 @@ export async function GET(req: Request) {
 	if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
 	const par = {
-		is_system: user.role.isSystem as boolean,
+		is_system: user.role?.isSystem as boolean,
 		tenantId
 	};
 

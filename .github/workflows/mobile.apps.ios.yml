@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubicloud-standard-8
 
     environment: prod
 
@@ -35,7 +35,7 @@ jobs:
       - name: Use Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20.11.1'
+          node-version: '20.19.0'
           cache: 'yarn'
 
       - name: Setup EAS
@@ -52,9 +52,12 @@ jobs:
 
       - name: Replace Secrets in eas.json
         run: |
-          sed -i 's/APPLE_ID_PLACEHOLDER/${{ secrets.APPLE_ID }}/' ./apps/mobile/eas.json
-          sed -i 's/APPSTORE_ISSUER_ID_PLACEHOLDER/${{ secrets.APPSTORE_ISSUER_ID }}/' ./apps/mobile/eas.json
-          sed -i 's/APPSTORE_API_KEY_ID_PLACEHOLDER/${{ secrets.APPSTORE_API_KEY_ID }}/' ./apps/mobile/eas.json
+          sed -i 's|APPLE_ID_PLACEHOLDER|${{ secrets.APPLE_ID }}|' ./apps/mobile/eas.json
+          sed -i 's|APPSTORE_ISSUER_ID_PLACEHOLDER|${{ secrets.APPSTORE_ISSUER_ID }}|' ./apps/mobile/eas.json
+          sed -i 's|APPSTORE_API_KEY_ID_PLACEHOLDER|${{ secrets.APPSTORE_API_KEY_ID }}|' ./apps/mobile/eas.json
+          sed -i 's|SENTRY_AUTH_TOKEN_PLACEHOLDER|${{ secrets.SENTRY_AUTH_TOKEN }}|g' ./apps/mobile/eas.json
+          sed -i 's|SENTRY_ORG_PLACEHOLDER|${{ secrets.SENTRY_ORG }}|g' ./apps/mobile/eas.json
+          sed -i 's|SENTRY_PROJECT_PLACEHOLDER|${{ secrets.EXPO_SENTRY_PROJECT }}|g' ./apps/mobile/eas.json
 
       - name: Create Apple API Key File
         run: |
@@ -76,12 +79,17 @@ jobs:
           EXPO_PROJECT_NAME: ${{ secrets.EXPO_PROJECT_NAME }}
           EXPO_PROJECT_OWNER: ${{ secrets.EXPO_PROJECT_OWNER }}
           EXPO_PROJECT_ID: ${{ secrets.EXPO_PROJECT_ID }}
+          EXPO_PROJECT_PACKAGE_NAME: ${{ secrets.EXPO_PROJECT_PACKAGE_NAME || 'ever.teams' }}
+          EXPO_PROJECT_IOS_BUNDLE_IDENTIFIER: ${{ secrets.EXPO_PROJECT_IOS_BUNDLE_IDENTIFIER || 'co.ever.teams' }}
+          EXPO_PUBLIC_SENTRY_DSN: ${{ secrets.EXPO_PUBLIC_SENTRY_DSN }}
+          EXPO_SENTRY_ORG: ${{ secrets.SENTRY_ORG }}
+          EXPO_SENTRY_PROJECT: ${{ secrets.EXPO_SENTRY_PROJECT }}
 
       - name: Build on EAS
-        run: cd apps/mobile && eas build --platform ios --non-interactive
+        run: cd apps/mobile && eas build --profile production --platform ios --non-interactive
 
       - name: Publish update
         run: cd apps/mobile && eas update --auto --platform ios --non-interactive
 
       - name: Upload App build to App store
-        run: cd apps/mobile && eas submit --platform ios --latest --non-interactive
+        run: cd apps/mobile && eas submit --profile production --platform ios --latest --non-interactive

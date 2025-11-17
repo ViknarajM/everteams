@@ -1,5 +1,5 @@
-import { authenticatedGuard } from '@app/services/server/guards/authenticated-guard-app';
-import { getEmployeeDailyRequest } from '@app/services/server/requests/timer/daily';
+import { authenticatedGuard } from '@/core/services/server/guards/authenticated-guard-app';
+import { getEmployeeDailyRequest } from '@/core/services/server/requests/timer/daily';
 import { NextResponse } from 'next/server';
 
 export async function GET(req: Request) {
@@ -18,7 +18,7 @@ export async function GET(req: Request) {
 	const { data } = await getEmployeeDailyRequest({
 		tenantId,
 		organizationId,
-		employeeId: user.employee.id,
+		employeeId: user.employee?.id || '',
 		todayEnd: endDate,
 		todayStart: startDate,
 		type,

@@ -1,44 +1,37 @@
-/* eslint-disable no-mixed-spaces-and-tabs */
 'use client';
 
-import clsx from 'clsx';
-import { notFound, useRouter } from 'next/navigation';
-import { ReactNode, useEffect } from 'react';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { Provider as JotaiProvider } from 'jotai';
+import NextAuthSessionProvider from '@/core/components/layouts/default-layout/next-auth-provider';
+import { JitsuRoot } from '@/core/components/collaborate/jitsu-root';
 import { NextIntlClientProvider } from 'next-intl';
-import { RecoilRoot } from 'recoil';
-import { AppState } from 'lib/app/init-state';
-
-import 'react-loading-skeleton/dist/skeleton.css';
-import '../../styles/globals.css';
 import { ThemeProvider } from 'next-themes';
-import { JitsuRoot } from 'lib/settings/JitsuRoot';
-import { JitsuOptions } from '@jitsu/jitsu-react/dist/useJitsu';
-import { useCheckAPI } from '@app/hooks/useCheckAPI';
+import dynamic from 'next/dynamic';
+import { notFound, usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useEffect, use } from 'react';
+import { Geist } from 'next/font/google';
+import { useCheckAPI } from '@/core/hooks/common/use-check-api';
+import OfflineWrapper from '@/core/components/common/offline-wrapper';
 
-const locales = ['en', 'de', 'ar', 'bg', 'zh', 'nl', 'de', 'he', 'it', 'pl', 'pt', 'ru', 'es', 'fr'];
+import { PHProvider } from './(main)/integration/posthog/provider';
+import { APPLICATION_LANGUAGES_CODE as LOCALES } from '@/core/constants/config/constants';
+import { cn } from '@/core/lib/helpers';
+// import { cn } from '@ever-teams/ui';
+
 interface Props {
-	children: ReactNode;
-	params: { locale: string };
-
-	pageProps: {
-		jitsuConf?: JitsuOptions;
-		jitsuHost?: string;
-		envs: Record<string, string>;
-		user?: any;
-	};
+	children: React.ReactNode;
+	params: Promise<{ locale: string }>;
 }
 
-import { Poppins } from 'next/font/google';
-import GlobalSkeleton from '@components/ui/global-skeleton';
-import NextAuthSessionProvider from 'lib/layout/next-auth-provider';
-
-const poppins = Poppins({
+const font = Geist({
 	subsets: ['latin'],
-	weight: '500',
-	variable: '--font-poppins',
+	variable: '--font-sans',
 	display: 'swap'
 });
+
+const PostHogPageView = dynamic(() => import('./(main)/integration/posthog/page-view'), {
+	ssr: false
+});
+
 // export function generateStaticParams() {
 // 	return locales.map((locale: any) => ({ locale }));
 // }
@@ -51,13 +44,15 @@ const poppins = Poppins({
 // 	};
 // }
 
-const LocaleLayout = ({ children, params: { locale }, pageProps }: Props) => {
-	// Validate that the incoming `locale` parameter is valid
-	if (!locales.includes(locale as any)) notFound();
+const LocaleLayout = (props: Props) => {
+	const params = use(props.params);
+	const { locale } = params;
+	const { children } = props;
 	const router = useRouter();
 	const pathname = usePathname();
 	const searchParams = useSearchParams();
 	const { isApiWork, loading } = useCheckAPI();
+
 	// Enable static rendering
 	// unstable_setRequestLocale(locale);
 	const formatTitle = (url: string) => {
@@ -96,15 +91,24 @@ const LocaleLayout = ({ children, params: { locale }, pageProps }: Props) => {
 
 	const name = searchParams?.get('name');
 
-	// eslint-disable-next-line @typescript-eslint/no-var-requires
-	const messages = require(`../../locales/${locale}.json`);
-
 	useEffect(() => {
 		if (!isApiWork && !loading) router.push(`/maintenance`);
 		else if (isApiWork && pathname?.split('/').reverse()[0] === 'maintenance') router.replace('/');
 	}, [isApiWork, loading, router, pathname]);
+
+	// Validate that the incoming `locale` parameter is valid
+	if (!LOCALES.includes(locale as string)) {
+		notFound();
+	}
+
+	const messages = require(`@/locales/${locale}.json`);
 	return (
-		<html lang={locale} className={poppins.variable}>
+		<html
+			lang={locale}
+			className={`${font.variable} ${font.className}`}
+			data-scroll-behavior="smooth"
+			suppressHydrationWarning
+		>
 			<head>
 				<title>{formatTitle(`${pathname}${name ? `?name=${name}` : ''}`) || 'Home'}</title>
 			</head>
@@ -124,27 +128,30 @@ const LocaleLayout = ({ children, params: { locale }, pageProps }: Props) => {
 				)}
 			</head> */}
 			<NextIntlClientProvider locale={locale} messages={messages} timeZone="Asia/Kolkata">
-				<body className={clsx('flex h-full flex-col dark:bg-[#191A20]')}>
-					<NextAuthSessionProvider>
-						<RecoilRoot>
-							<ThemeProvider
-								attribute="class"
-								defaultTheme="system"
-								enableSystem
-								disableTransitionOnChange
-							>
-								{loading && !pathname?.startsWith('/auth') ? (
-									<GlobalSkeleton />
-								) : (
-									<>
-										<AppState />
-										<JitsuRoot pageProps={pageProps}>{children}</JitsuRoot>
-									</>
-								)}
-							</ThemeProvider>
-						</RecoilRoot>
-					</NextAuthSessionProvider>
-				</body>
+				<PHProvider>
+					<body
+						className={cn(
+							'flex h-full flex-col overflow-x-hidden min-w-fit w-full dark:!bg-[#191A20] !bg-gray-100 antialiased '
+						)}
+					>
+						<PostHogPageView />
+
+						<NextAuthSessionProvider>
+							<JotaiProvider>
+								<ThemeProvider
+									attribute="class"
+									defaultTheme="system"
+									enableSystem
+									disableTransitionOnChange
+								>
+									<OfflineWrapper>
+										<JitsuRoot>{children}</JitsuRoot>
+									</OfflineWrapper>
+								</ThemeProvider>
+							</JotaiProvider>
+						</NextAuthSessionProvider>
+					</body>
+				</PHProvider>
 			</NextIntlClientProvider>
 		</html>
 	);

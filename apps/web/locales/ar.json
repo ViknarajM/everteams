@@ -1,6 +1,42 @@
 {
 	"TITLE": "إيفر تيمز",
 	"common": {
+		"APPLICATION": "تطبيق",
+		"TIME_SPENT": "الوقت المستغرق",
+		"PERCENT_USED": "النسبة المستخدمة",
+		"NO_ACTIVITY_DATA": "لا توجد بيانات نشاط متاحة",
+		"SELECT_DIFFERENT_DATE": "حدد نطاق تاريخ مختلف أو تحقق لاحقًا",
+		"PENDING_TASKS": "المهام المعلقة",
+		"RECENT_TASKS": "المهام الحديثة",
+		"OLDER_TASKS": "المهام القديمة",
+		"SHOW_MORE": "عرض المزيد",
+		"TASKS": "المهام",
+		"MEN_HOURS": "ساعات العمل",
+		"MEMBERS_WORKED": "الأعضاء الذين عملوا",
+		"COLLAPSE_COLUMN": "طي العمود",
+		"EXPAND_COLUMN": "توسيع العمود",
+		"EDIT_STATUS": "تعديل الحالة",
+		"ADD_TIME_ENTRY": "إضافة إدخال وقت",
+		"OPT_IN_UPDATES": "اشترك لتلقي التحديثات والأخبار حول {appName}.",
+		"SUBSCRIBE_NEWSLETTER": "اشترك في النشرة الإخبارية",
+		"VIEW_PROJECT": "عرض المشروع",
+		"SHARE_PROJECT": "مشاركة المشروع",
+		"DELETE_PROJECT": "حذف المشروع",
+		"DELETE_CONFIRMATION": "هل أنت متأكد أنك تريد الحذف؟",
+		"IRREVERSIBLE_ACTION_WARNING": "هذا الإجراء لا رجعة فيه. ستفقد جميع البيانات ذات الصلة.",
+		"SHIFT_TIMING": "توقيت العمل",
+		"START_DATE": "تاريخ البدء",
+		"END_DATE": "تاريخ الانتهاء",
+		"MEMBERS": "الأعضاء",
+		"MANAGERS": "المدراء",
+		"ADD_ANOTHER_PERIOD": "إضافة فترة أخرى",
+		"REMOVE_PERIOD": "إزالة الفترة",
+		"DATE_AND_TIME": "التاريخ والوقت",
+		"NOTES": "ملاحظات",
+		"CHANGE_STATUS": "تغيير الحالة",
+		"TYPES": "أنواع",
+		"LINK_TO_PROJECT": "رابط إلى المشروع",
+		"SELECT_A_PROJECT": "اختر مشروعًا",
 		"ACCEPT": "قبول",
 		"ACCEPTED": "مقبول",
 		"REJECT": "رفض",
@@ -86,6 +122,10 @@
 		"PUBLIC_TASK_LABEL": "جعل عامة",
 		"PRIVATE_TASK_LABEL": "جعل خاصة",
 		"CREATE_TASK": "إنشاء مهمة جديدة",
+		"REMOVE_FAVORITE_TASK": "إزالة المهمة من المفضلة",
+		"ADD_FAVORITE_TASK": "إضافة المهمة إلى المفضلة",
+		"NO_PROJECT": "لا يوجد مشروع",
+		"NO_FAVORITE_TASK": "لا توجد مهام مفضلة حتى الآن",
 		"LINK_TASK": "تحديد القضية ذات الصلة",
 		"LINK": "رابط",
 		"LINKS": "روابط",
@@ -95,6 +135,7 @@
 		"DESCRIPTION": "وصف",
 		"CHILD_ISSUE_TASK": "تحديد القضية الفرعية",
 		"CREATE_TEAM": "إنشاء فريق جديد",
+		"CREATE_PROJECT": "إنشاء مشروع جديد",
 		"ALL_TEAMS": "جميع الفرق",
 		"VERIFY_ACCOUNT_MSG": "يرجى التحقق من حسابك قبل البدء في استخدام التطبيق",
 		"CREATE_ROLE": "إنشاء دور",
@@ -150,12 +191,16 @@
 		"CANCEL": "إلغاء",
 		"DISCARD": "تجاهل",
 		"EXISTING_MEMBER": "عضو بالفعل",
+		"TEAM_MEMBER_EMAIL_ADDRESS": "عنوان البريد الإلكتروني لعضو الفريق",
 		"NEW_MEMBER": "أصبح عضوًا",
 		"BACK": "رجوع",
 		"JOIN_REQUEST": "طلب الانضمام",
 		"PERMISSION": "الإذن",
 		"SEARCH": "بحث",
 		"ADD_PARENT": "إضافة أصل",
+		"PARENT_TASK_ASSIGNED_SUCCESS": "تم تعيين المهمة الأصل \"{parentTitle}\" بنجاح إلى \"{childTitle}\"",
+		"PARENT_TASK_ASSIGNMENT_FAILED": "فشل في تعيين المهمة \"{childTitle}\" إلى الأصل \"{parentTitle}\"",
+		"PARENT_TASK_ASSIGNMENT_ERROR": "حدث خطأ أثناء تعيين المهمة الأصل \"{parentTitle}\" إلى المهمة \"{childTitle}\". يرجى المحاولة مرة أخرى.",
 		"BLOCKS": "يحجب",
 		"CLONES": "نسخ",
 		"DUPLICATES": "مكررات",
@@ -170,6 +215,8 @@
 		"NO_TASKS": "لا توجد مهام",
 		"FULL_WIDTH": "العرض الكاملh",
 		"TASK_INPUT_DISABLED_MESSAGE_WHEN_TIMER_RUNNING": "يرجى إيقاف المؤقت قبل تغيير المهمة",
+		"TEAM_SWITCH_DISABLED_MESSAGE_WHEN_TIMER_RUNNING": "يرجى إيقاف المؤقت قبل تغيير الفريق",
+		"CREATE_DISABLED_MESSAGE_WHEN_TIMER_RUNNING": "يرجى إيقاف المؤقت قبل إنشاء عناصر جديدة",
 		"COLLABORATE_DIALOG_TITLE": "بدء التعاون",
 		"COLLABORATE_DIALOG_SUB_TITLE": "ادعُ عضوًا (أعضاء) وابدأ التعاون",
 		"COLLABORATE_DIALOG_FOOTER_MESSAGE": "بدء اجتماع أو تعاون لوحة",
@@ -198,7 +245,203 @@
 		"WORKING": "يعمل",
 		"PAUSED": "متوقف",
 		"ONLINE": "متصل",
-		"SKIP_ADD_LATER": "أضف لاحقًا"
+		"SKIP_ADD_LATER": "أضف لاحقًا",
+		"DAILYPLAN": "مخطط",
+		"INVITATION_SENT": "تم إرسال دعوة بنجاح",
+		"INVITATION_SENT_TO_USER": "تم إرسال دعوة فريق إلى {email}.",
+		"CALENDAR": "تقويم",
+		"SELECT": "اختر",
+		"SAVE_CHANGES": "حفظ التغييرات",
+		"plan": {
+			"SINGULAR": "خطة",
+			"PLURAL": "خطط",
+			"CHOOSE_DATE": "اختر تاريخًا لتتمكن من رؤية خطة",
+			"PLAN_NOT_FOUND": "لم يتم العثور على خطة",
+			"FOR_DATE": "خطة لِـ {date}",
+			"FOR_TODAY": "خطة اليوم",
+			"FOR_TOMORROW": "خطة الغد",
+			"EDIT_PLAN": "تعديل الخطة",
+			"TRACKED_TIME": "الوقت المتعقب",
+			"SEE_PLANS": "عرض الخطط",
+			"ADD_PLAN": "إضافة خطة",
+			"DELETE_THIS_PLAN": "احذف هذه الخطة"
+		},
+		"DAYOFWEEK": {
+			"Monday": "الإثنين",
+			"Tuesday": "الثلاثاء",
+			"Wednesday": "الأربعاء",
+			"Thursday": "الخميس",
+			"Friday": "الجمعة",
+			"Saturday": "السبت",
+			"Sunday": "الأحد"
+		},
+		"teamStats": {
+			"MEMBER": "عضو",
+			"MEMBERS_WORKED": "الأعضاء الذين عملوا",
+			"TOTAL_TIME": "الوقت الكلي",
+			"TOTAL_HOURS": "إجمالي الساعات",
+			"TRACKED": "متتبع",
+			"MANUALLY_ADDED": "مضاف يدويًا",
+			"MANUAL": "يدوي",
+			"ACTIVE_TIME": "الوقت النشط",
+			"IDLE_TIME": "وقت الخمول",
+			"IDLE": "خامل",
+			"UNKNOWN_ACTIVITY": "نشاط غير معروف",
+			"ACTIVITY_LEVEL": "مستوى النشاط",
+			"NO_DATA_AVAILABLE": "لا توجد بيانات متاحة"
+		},
+		"timesheets": {
+			"SINGULAR": "ورقة الحضور",
+			"PLURAL": "ورقات الحضور"
+		},
+		"DAYS": {
+			"sun": "الأحد",
+			"mon": "الإثنين",
+			"tue": "الثلاثاء",
+			"wed": "الأربعاء",
+			"thu": "الخميس",
+			"fri": "الجمعة",
+			"sat": "السبت"
+		},
+		"COPY_ISSUE_LINK": "نسخ رابط المشكلة",
+		"MAKE_A_COPY": "إنشاء نسخة",
+		"ASSIGNEE": "المسند إليه",
+		"CHANGE_RELATIONS": "تغيير العلاقات",
+		"SET_AS_NEXT": "تعيين كالتالي",
+		"MOVE_TO": "نقل إلى",
+		"SORT": "فرز",
+		"COST_BASED": "قائم على التكلفة",
+		"HOURS_BASED": "قائم على الساعات",
+		"MANAGER": "مدير",
+		"BUDGET_TYPE": "نوع الميزانية",
+		"CLEAR_FILTERS": "مسح الفلاتر",
+		"APPLY_FILTERS": "تطبيق الفلاتر",
+		"ICON": "أيقونة",
+		"SELECT_DATE": "اختر التاريخ",
+		"SELECT_AND_CLOSE": "اختر وأغلق",
+		"SELECT_ROLE": "يرجى اختيار أي دور",
+		"ADD_TIME": "إضافة وقت",
+		"VIEW_TIMESHEET": "عرض جدول الزمن",
+		"FILTER_TODAY": "اليوم",
+		"FILTER_LAST_7_DAYS": "آخر 7 أيام",
+		"FILTER_LAST_30_DAYS": "آخر 30 يومًا",
+		"FILTER_THIS_YEAR": "هذا العام {year}",
+		"FILTER_CUSTOM_RANGE": "نطاق مخصص",
+		"CLEAR_FILTER": "مسح الفلتر",
+		"CLEAR": "مسح",
+		"APPLY_FILTER": "تطبيق الفلتر",
+		"CREATE_NEW": "إنشاء جديد",
+		"NO_RESULT": "لا توجد نتائج",
+		"NO_TEAM_MEMBERS_FOUND": "لم يتم العثور على أعضاء فريق",
+		"NO_TEAM_MEMBERS_FOUND_MESSAGE": "حاول تعديل البحث أو الفلتر للعثور على ما تبحث عنه.",
+		"PICK_A_DATE": "اختر تاريخًا",
+		"THIS_WEEK": "هذا الأسبوع",
+		"LAST_WEEK": "الأسبوع الماضي",
+		"THIS_MONTH": "هذا الشهر",
+		"LAST_MONTH": "الشهر الماضي",
+		"LAST_TWO_WEEKS": "آخر أسبوعين",
+		"DATE": "التاريخ",
+		"WEEK": "الأسبوع",
+		"GROUP_BY": "تجميع حسب",
+		"DAILY_LIMIT": "الحد اليومي",
+		"WEEKLY_LIMIT": "الحد الأسبوعي",
+		"REPORTS": "التقارير",
+		"LEGEND": "مفتاح الخريطة",
+		"HOURS": "ساعات",
+		"NOT_HOURS_WORKED": "ساعات غير مُشتغَلة",
+		"VIEW": "عرض",
+		"VIEW_INFO": "عرض المعلومات",
+		"SOURCE": "المصدر",
+		"CLIENT": "العميل",
+		"NO_CLIENT": "لا يوجد عميل",
+		"SCREENSHOTS": "لقطات الشاشة",
+		"TIME_LOG": "سجل الوقت",
+		"TO_DO": "المهام",
+		"MEMBERS_COUNT": "عدد الأعضاء",
+		"REVIEW": "مراجعة",
+		"ARCHIVE": "أرشيف",
+		"ARCHIVE_AT": "أرشفة في",
+		"RESTORE": "استعادة",
+		"HIDE": "إخفاء",
+		"EXPORT": "تصدير",
+		"PDF": "PDF",
+		"XLSX": "XLSX",
+		"PRODUCTIVE": "منتج",
+		"NEUTRAL": "محايد",
+		"UNPRODUCTIVE": "غير منتج",
+		"ACTIVITIES": "أنشطة",
+		"DURATION": "المدة",
+		"PROGRESS": "التقدم",
+		"EMPLOYEE": "موظف",
+		"NO_MEMBER_DATA": "لا توجد بيانات عضو",
+		"NO_PROJECT_DATA": "لا توجد بيانات مشروع",
+		"NO_MEMBER": "لا يوجد عضو",
+		"DAILY": "يومي",
+		"WEEKLY": "أسبوعي",
+		"ITEMS_SELECTED": "{count} عنصر محدد",
+		"SELECT_ITEMS": "اختر العناصر"
+	},
+	"dashboard": {
+		"APPS_URLS_DASHBOARD": "لوحة تحكم التطبيقات والروابط",
+		"TEAM_DASHBOARD": "لوحة تحكم الفريق",
+		"PRODUCTIVITY_BREAKDOWN": "تفصيل الإنتاجية لـ {month}",
+		"DAILY": "يومي",
+		"WEEKLY": "أسبوعي",
+		"MONTHLY": "شهري"
+	},
+	"timeActivity": {
+		"TIME_AND_ACTIVITY": "الوقت والنشاط",
+		"TOTAL_HOURS": "إجمالي الساعات",
+		"AVERAGE_ACTIVITY": "متوسط النشاط",
+		"TOTAL_EARNINGS": "إجمالي الأرباح",
+		"TRACKED_HOURS": "الساعات المتتبعة",
+		"EARNINGS": "الأرباح",
+		"ACTIVITY_LEVEL": "مستوى النشاط",
+		"NO_ACTIVITY_DATA": "لا توجد بيانات نشاط",
+		"NO_ACTIVITY_DATA_MESSAGE": "لا توجد بيانات نشاط لعرضها للفترة المحددة.",
+		"START_TRACKING_MESSAGE": "ابدأ في تتبع وقتك لرؤية البيانات هنا.",
+		"NO_ACTIVITY": "لا يوجد نشاط",
+		"UNNAMED_EMPLOYEE": "موظف بلا اسم",
+		"NO_TIME_ACTIVITY": "لا يوجد نشاط وقت",
+		"HOURS_LABEL": "الساعات:",
+		"EARNINGS_LABEL": "الأرباح:",
+		"AVERAGE_ACTIVITY_LABEL": "متوسط النشاط:",
+		"MEMBER_HEADER": "العضو ↑",
+		"PROJECT_HEADER": "المشروع ↑",
+		"TRACKED_HOURS_HEADER": "الساعات المتتبعة ↑",
+		"EARNINGS_HEADER": "الأرباح ↑",
+		"ACTIVITY_LEVEL_HEADER": "مستوى النشاط ↑",
+		"SHOW_ENTRIES": "عرض {count}",
+		"SHOWING_ENTRIES": "عرض {start} إلى {end} من {total} إدخال",
+		"FIRST": "الأول",
+		"PREVIOUS": "السابق",
+		"NEXT": "التالي",
+		"LAST": "الأخير",
+		"GROUP_BY": "تجميع حسب",
+		"DATE": "التاريخ",
+		"VIEW": "عرض",
+		"HOURS_ON_DATE": "{hours} ساعة في {date}"
+	},
+	"sidebar": {
+		"DASHBOARD": "لوحة التحكم",
+		"FORYOU": "عام",
+		"HOME": "الصفحة الرئيسية",
+		"INBOX": "الوارد",
+		"PROJECTS": "المشاريع",
+		"FAVORITES": "المفضلات",
+		"TASKS": "المهام",
+		"MY_TASKS": "مهامي",
+		"TEAMTASKS": "مهام الفريق",
+		"MY_WORKS": "أعمالي",
+		"TIME_AND_ACTIVITY": "الوقت والنشاط",
+		"WORK_DIARY": "يومية العمل",
+		"REPORTS": "التقارير",
+		"TIMESHEETS": "جداول الوقت",
+		"MANUAL_TIME_EDIT": "تحرير الوقت يدويًا",
+		"WEEKLY_LIMIT": "الحد الأسبوعي",
+		"ACTUAL_AND_EXPECTED_HOURS": "الساعات الفعلية والمتوقعة",
+		"PAYMENTS_DUE": "المدفوعات المستحقة",
+		"PROJECT_BUDGET": "ميزانية المشروع"
 	},
 	"hotkeys": {
 		"HELP": "مساعدة",
@@ -220,6 +463,15 @@
 		"ALERT_USER_DELETED_FROM_TEAM": "لقد تم حذفك من الفريق"
 	},
 	"pages": {
+		"timeLimitReport": {
+			"TIME_SPENT": "الوقت المستغرق",
+			"LIMIT": "الحد",
+			"PERCENTAGE_USED": "النسبة المستخدمة",
+			"REMAINING": "المتبقي",
+			"GROUP_BY": "تجميع حسب",
+			"DAILY_LIMIT": "الحد اليومي",
+			"WEEKLY_LIMIT": "الحد الأسبوعي"
+		},
 		"home": {
 			"BREADCRUMB": "[\"لوحة التحكم\"]",
 			"SENT_EMAIL_VERIFICATION": "تم إرسال تحقق الرمز إلى بريدك الإلكتروني",
@@ -238,6 +490,112 @@
 		},
 		"kanban": {
 			"KANBAN_BOARD": "لوحة كانبان"
+		},
+		"projects": {
+			"projectTitle": {
+				"PLURAL": "المشاريع",
+				"SINGULAR": "المشروع"
+			},
+			"CREATE_NEW_PROJECT": "إنشاء مشروع جديد",
+			"views": {
+				"LIST_VIEW": "عرض القائمة",
+				"GRID_VIEW": "عرض الشبكة"
+			},
+			"basicInformationForm": {
+				"formFields": {
+					"title": "عنوان المشروع",
+					"titlePlaceholder": "مشروع العميل #1...",
+					"description": "الوصف",
+					"datePickerPlaceholder": "اختر تاريخًا",
+					"websiteUrl": "رابط الموقع",
+					"websiteUrlPlaceholder": "https://example.com",
+					"projectThumbnail": "صورة مصغرة للمشروع",
+					"uploadPhoto": "رفع صورة"
+				},
+				"errors": {
+					"titleRequired": "عنوان المشروع مطلوب.",
+					"titleLength": "يجب أن يتراوح عنوان المشروع بين 3 و 100 حرفًا.",
+					"invalidWebsiteUrl": "رابط الموقع غير صالح.",
+					"fileSizeLimit": "يجب أن يكون حجم الملف أقل من 5 ميجابايت.",
+					"fileFormatLimit": "يتم قبول تنسيقات JPG و PNG فقط.",
+					"startDateRequired": "تاريخ البدء مطلوب.",
+					"endDateRequired": "تاريخ الانتهاء مطلوب.",
+					"endDateAfterStart": "يجب أن يكون تاريخ الانتهاء بعد تاريخ البدء.",
+					"invalidUrl": "يرجى إدخال رابط صالح.",
+					"uploadError": "حدث خطأ أثناء تحميل صورة المشروع، يرجى المحاولة مرة أخرى!"
+				},
+				"common": {
+					"search": "بحث ...",
+					"typeNew": "اكتب جديد ...",
+					"addNew": "إضافة جديد",
+					"uploadingImage": "جارٍ تحميل صورة المشروع"
+				}
+			},
+			"financialSettingsForm": {
+				"formFields": {
+					"budgetType": "نوع الميزانية",
+					"budgetTypePlaceholder": "اختر نوع الميزانية",
+					"budgetAmount": "مقدار الميزانية",
+					"budgetAmountPlaceholder": "10 000$...",
+					"currency": "اختيار العملة",
+					"currencyPlaceholder": "اختر عملة...",
+					"billing": "نوع الفاتورة",
+					"billingPlaceholder": "اختر الفاصل الزمني..."
+				}
+			},
+			"categorizationForm": {
+				"formFields": {
+					"labels": "التصنيفات",
+					"labelsPlaceholder": "حدد التصنيفات...",
+					"tags": "الوسوم",
+					"tagsPlaceholder": "حدد الوسوم...",
+					"colorCode": "رمز اللون"
+				}
+			},
+			"teamAndRelationsForm": {
+				"formFields": {
+					"assignMembers": "تعيين الأعضاء والمديرين",
+					"noMembers": "لا يوجد أعضاء أو مديرين",
+					"addMember": "إضافة عضو",
+					"selectMember": "اختر عضو...",
+					"selectRole": "اختر دور...",
+					"relations": "العلاقات",
+					"noRelations": "لا توجد علاقات",
+					"addRelation": "إضافة علاقة",
+					"selectProject": "اختر مشروع...",
+					"selectRelationType": "اختر نوع العلاقة..."
+				}
+			},
+			"addOrEditModal": {
+				"steps": {
+					"createProject": "إنشاء مشروع",
+					"financialSettings": "الإعدادات المالية",
+					"categorization": "التصنيف",
+					"teamAndRelations": "الفريق والعلاقات"
+				}
+			},
+			"deleteModal": {
+				"title": "حذف المحدد؟",
+				"description": "أنت على وشك حذف هذا المشروع نهائيًا. اضغط على 'حذف' لتأكيد الإجراء"
+			},
+			"archiveModal": {
+				"title": "أرشفة {projectName}؟",
+				"description": "سيتم التأثير على {affectedTasksCount} مهام عند أرشفة {projectName}."
+			},
+			"restoreModal": {
+				"title": "استعادة المشروع",
+				"description": "هل أنت متأكد أنك تريد استعادة {projectName}؟"
+			},
+			"bulkActions": {
+				"bulkArchiveModal": {
+					"title": "أرشفة {projectsCount} مشروع",
+					"description": "هل أنت متأكد أنك تريد الأرشفة"
+				},
+				"bulkRestoreModal": {
+					"title": "استعادة {projectsCount} مشروع",
+					"description": "هل أنت متأكد أنك تريد الاستعادة"
+				}
+			}
 		},
 		"profile": {
 			"BREADCRUMB": "[\"مهام العضو\"]",
@@ -274,7 +632,11 @@
 			"TASK_TITLE_CHARACTER_LIMIT_ERROR_TITLE": "تعذر علينا تحديث عنوان المهمة.",
 			"TASK_TITLE_CHARACTER_LIMIT_ERROR_DESCRIPTION": "لا يمكن أن يتجاوز عنوان المهمة 255 حرفًا.",
 			"TASK_IS_ALREADY_EPIC": "لا يمكن تغيير نوع المهمة الملحمية.",
-			"TASK_HAS_PARENT": "لا يمكن تغيير نوع المهمة حيث أن لديها بالفعل والد."
+			"TASK_HAS_PARENT": "لا يمكن تغيير نوع المهمة حيث أن لديها بالفعل والد.",
+			"PROJECT": "مشروع"
+		},
+		"taskStatus": {
+			"DELETE_STATUS_CONFIRMATION": "أنت على وشك حذف الحالة {statusName} التي يتم استخدامها من قبل المهام النشطة؛ يرجى تأكيد الإجراء"
 		},
 		"auth": {
 			"SEND_CODE": "إرسال الرمز",
@@ -292,7 +654,13 @@
 			"LOGIN": "تسجيل الدخول",
 			"SELECT_WORKSPACE": "تحديد مساحة العمل",
 			"ENTER_EMAIL": "أدخل البريد الإلكتروني",
-			"WORKSPACES_NOT_FOUND": "لم يتم العثور على مساحات عمل"
+			"WORKSPACES_NOT_FOUND": "لم يتم العثور على مساحات عمل",
+			"INVALID_CODE_TRY_AGAIN": "رمز غير صالح. الرجاء المحاولة مرة أخرى.",
+			"EMPTY_WORKSPACE_WARNING_TITLE": "مساحة العمل هذه لا تحتوي على فرق",
+			"EMPTY_WORKSPACE_WARNING_MESSAGE": "ستتم مطالبتك بإنشاء فريق بعد تسجيل الدخول.",
+			"NO_TEAMS_BADGE": "لا توجد فرق",
+			"TEAM_COUNT_SINGULAR": "فريق",
+			"TEAM_COUNT_PLURAL": "فرق"
 		},
 		"authPasscode": {
 			"HEADING_TITLE": "الانضمام إلى فريق موجود",
@@ -316,6 +684,7 @@
 			"HEADING_TITLE": "إنشاء فريق جديد",
 			"HEADING_DESCRIPTION": "يرجى إدخال تفاصيل فريقك لإنشاء فريق جديد.",
 			"LOADING_TEXT": "نحن الآن ننشئ مساحة عملك الجديدة، انتظر...",
+			"LOADING_WORKSPACE": "نحن نقوم بتحميل مساحة العمل، انتظر...",
 			"REDIRECT_TO_WORSPACE_LOADING": "إعادة التوجيه إلى مساحة العمل الخاصة بك",
 			"VERIFY_EMAIL_LOADING_TEXT": "نحن نحقق من بريدك الإلكتروني، انتظر...",
 			"INPUT_TEAM_NAME": "أدخل اسم فريقك",
@@ -352,7 +721,7 @@
 			"TEAM_NAME": "اسم الفريق",
 			"TEAM_TYPE": "نوع الفريق",
 			"TIME_TRACKING": "تتبع الوقت",
-			"REQUIRE_PLAN_TO_TRACK": "طلب خطة للتتبع",
+			"ENFORCE_PLAN": "فرض الخطة",
 			"ADD_NEW_MEMBER": "إضافة عضو جديد",
 			"MANAGE_ASSIGNEES": "إدارة المعينين",
 			"SEARCH_MEMBER": "البحث عن عضو",
@@ -420,7 +789,8 @@
 			"VERSIONS": "الإصدارات",
 			"LIST_OF_VERSONS": "قائمة الإصدارات",
 			"ISSUETYPE": "أنواع القضايا",
-			"DEFAULT_ISSUE_TYPE": "Default Issue Type",
+			"DEFAULT_ISSUE_TYPE": "نوع المشكلة الافتراضي",
+			"NO_DEFAULT_ISSUE_TYPE": "لا يوجد نوع مشكلة افتراضي",
 			"LIST_OF_ISSUES": "قائمة القضايا",
 			"RELATED_ISSUE_TYPE": "أنواع القضايا ذات الصلة",
 			"LIST_OF_RELATED_TYPE": "قائمة الأنواع ذات الصلة",
@@ -445,7 +815,9 @@
 			"ROLES_POSITIONS_CHANGE": "تغيير الأدوار/المناصب",
 			"VIEW_DETAILS": "عرض التفاصيل",
 			"NO_INVITATIONS": "لا توجد دعوات حاليًا!",
-			"NO_MEMBERS": "لا يوجد أعضاء حاليًا!"
+			"NO_MEMBERS": "لا يوجد أعضاء حاليًا!",
+			"GO_TO_PERSONAL_SETTINGS": "الانتقال إلى الإعدادات الشخصية",
+			"SHARE_MEMBERS_PROFILE_VIEWS": "مشاركة مشاهدات ملفات تعريف الأعضاء"
 		},
 		"invite": {
 			"HEADING_TITLE": "دعوة عضو لفريقك",
@@ -461,6 +833,25 @@
 				"POSITION": "المنصب",
 				"DATE_AND_TIME_REQUEST": "التاريخ والوقت للطلب",
 				"CV_OR_ATTACHMENT": "المرفقات"
+			},
+			"acceptInvite": {
+				"ACCEPT_INVITATION_TO_TEAM": "قبول الدعوة لفريق {team}",
+				"USER_DETAILS": "تفاصيل المستخدم",
+				"COMPLETE_REGISTRATION": "أكمل تسجيلك {userEmail}",
+				"messages": {
+					"INVALID_INVITATION": {
+						"TITLE": "هذه الدعوة لم تعد صالحة",
+						"DESCRIPTION": "يرجى الاتصال بمدير مساحة العمل لطلب رسالة جديدة. إما أنك أدخلت رابطًا غير صحيح أو انتهت صلاحية الدعوة"
+					},
+					"WORKSPACE_NOT_EXIST": {
+						"TITLE": "مساحة العمل هذه لم تعد موجودة",
+						"DESCRIPTION": "يرجى الاتصال بمدير مساحة العمل لطلب رسالة جديدة"
+					}
+				},
+				"buttons": {
+					"RETURN_TO_DASHBOARD": "العودة إلى لوحة التحكم",
+					"CREATE_NEW_WORKSPACE": "إنشاء مساحة عمل جديدة"
+				}
 			}
 		},
 		"permissions": {
@@ -478,8 +869,10 @@
 			"LINK_LABEL": "الذهاب إلى الصفحة الرئيسية"
 		},
 		"offline": {
-			"HEADING_TITLE": "انقطاع الشبكة!",
-			"HEADING_DESCRIPTION": "أنت غير متصل حاليًا، يرجى التحقق من اتصالك بالإنترنت..."
+			"HEADING_TITLE": "تم قطع الشبكة!",
+			"HEADING_SUB_DESCRIPTION": "عفوًا، فقدناك. لا تقلق، الوقت ما زال يتم تتبعه.",
+			"HEADING_DESCRIPTION": "ستتمكن من متابعة العمل في تطبيق الويب بمجرد استعادة الاتصال.",
+			"STATUS_NETWORK": "غير متصل!"
 		},
 		"error": {
 			"TITLE": "خطأ",
@@ -489,17 +882,61 @@
 		"maintenance": {
 			"HEADING_TITLE": "نحن تحت الصيانة",
 			"HEADING_DESCRIPTION": "نقوم حاليًا بتحديث موقعنا الإلكتروني لخدمتك بشكل أفضل. يرجى التحقق مرة أخرى في وقت لاحق."
+		},
+		"timesheet": {
+			"TIMESHEET_TITLE": "جدول العمل",
+			"TIMESHEET_VIEW_DETAILS": "عرض التفاصيل",
+			"TIMESHEET_ACTION_APPROVE_SELECTED": "الموافقة على المحدد",
+			"TIMESHEET_ACTION_REJECT_SELECTED": "رفض المحدد",
+			"TIMESHEET_ACTION_DELETE_SELECTED": "حذف المحدد",
+			"HEADING_DESCRIPTION": "هذه لوحة التحكم الخاصة بجداولك الزمنية، تعرض ما يحتاج إلى اهتمامك الآن.",
+			"GREETINGS": {
+				"GOOD_MORNING": "صباح الخير",
+				"GOOD_AFTERNOON": "مساء الخير",
+				"GOOD_EVENING": "مساء الخير"
+			},
+			"VIEWS": {
+				"LIST": "عرض القائمة",
+				"CALENDAR": "عرض التقويم"
+			},
+			"BILLABLE": {
+				"YES": "نعم",
+				"NO": "لا",
+				"BILLABLE": "قابل للفوترة"
+			},
+			"LOADING": "جار تحميل بيانات الجدول الزمني...",
+			"NO_ENTRIES_FOUND": "لم يتم العثور على مدخلات في الجدول الزمني",
+			"YOU_ARE_ABOUT_TO_REJECT_ENTRY": "أنت على وشك رفض الإدخال المحدد، هل ترغب في المتابعة؟",
+			"ALL_TASKS": "جميع المهام",
+			"PENDING": "قيد الانتظار",
+			"APPROVED": "تمت الموافقة",
+			"IN_REVIEW": "قيد المراجعة",
+			"DRAFT": "مسودة",
+			"REJECTED": "مرفوض"
+		},
+		"addOrEditModal": {
+			"steps": {
+				"createProject": "إنشاء مشروع",
+				"financialSettings": "الإعدادات المالية",
+				"categorization": "التصنيف",
+				"teamAndRelations": "الفريق والعلاقات"
+			}
 		}
 	},
 	"timer": {
-		"ACTIVE": "نشط",
-		"APPS": "تطبيقات",
-		"ARCHIVED": "مؤرشف",
 		"START_TIMER": "يرجى تحديد أو إنشاء مهمة جديدة لبدء تتبع الوقت أو وضع خطة",
+		"ALREADY_TRACKING_MESSAGE": "أنت تتبع الوقت بالفعل في علامة تبويب أو جهاز آخر.",
+		"TASK_CLOSED": "المهمة مغلقة",
+		"STARTING_TIMER": "جاري بدء المؤقت...",
+		"TIMER_STARTED": "تم بدء المؤقت بنجاح",
+		"TIMER_START_FAILED": "فشل بدء المؤقت",
 		"TEAM_SWITCH": {
 			"STOPPED_TIMER_TOAST_TITLE": "توقف المؤقت",
 			"STOPPED_TIMER_TOAST_DESCRIPTION": "توقف المؤقت بسبب التبديل بين الفرق"
 		},
+		"ACTIVE": "نشط",
+		"APPS": "تطبيقات",
+		"ARCHIVED": "مؤرشف",
 		"THERE_IS_NO_APPS_VISITED": "لا توجد تطبيقات تم زيارتها.",
 		"TIME_ACTIVITY": "النشاط",
 		"TIME_SPENT_IN_HOURS": "الوقت المستغرق (ساعات)",
@@ -531,11 +968,15 @@
 			"WORK_TIME_PLANNED_PLACEHOLDER": "وقت العمل المخطط له اليوم",
 			"TASKS_WITH_NO_ESTIMATIONS": "تاكس مع عدم وجود تقديرات زمنية",
 			"START_WORKING_BUTTON": "ابدأ العمل",
+			"TIMER_RUNNING": "المؤقت قيد التشغيل بالفعل",
 			"WARNING_PLAN_ESTIMATION": "رجى تصحيح ساعات العمل المخطط لها أو إعادة تقدير المهمة (المهام)"
-		}
+		},
+		"VISITED_SITES": "المواقع التي تمت زيارتها",
+		"NO_VISITED_SITE_MESSAGE": "لا يوجد مواقع تمت زيارتها"
 	},
 	"task": {
 		"TITLE": "المهمة",
+		"TITLE_PLURAL": "مهام",
 		"ASSIGN_NEW_TASK": "تعيين مهمة جديدة",
 		"ASSIGNED_BY": "تم التعيين بواسطة",
 		"NO_ONE_FOR_TASK": "لم يتم تعيين أحد لهذه المهمة",
@@ -553,7 +994,13 @@
 			"WORKED_DESCRIPTION": "يعرض هذا التبويب جميع المهام التي بدأت العمل عليها",
 			"ASSIGNED_DESCRIPTION": "يعرض هذا التبويب جميع المهام المعينة لك",
 			"UNASSIGNED_DESCRIPTION": "يعرض هذا التبويب جميع المهام غير المعينة لك",
-			"NO_TASK_USER_ASSIGNED": "لم يتم تعيين أحد لهذه المهمة"
+			"NO_TASK_USER_ASSIGNED": "لم يتم تعيين أحد لهذه المهمة",
+			"DAILYPLAN_DESCRIPTION": "تعرض علامة التبويب هذه جميع مهامك المخطط لها",
+			"TODAY_TASKS": "مهام اليوم",
+			"FUTURE_TASKS": "المهام المستقبلية",
+			"PAST_TASKS": "المهام السابقة",
+			"ALL_TASKS": "كل المهام",
+			"OUTSTANDING": "معلقة"
 		},
 		"taskTableHead": {
 			"TASK_NAME": "الاسم",
@@ -572,14 +1019,67 @@
 			"TOTAL_WORKED_TODAY_HEADER_TOOLTIP": "كم ساعة عمل الموظف اليوم والإجمالي في المهمة",
 			"WORKED_ON_TASK_HEADER_TOOLTIP": "كم ساعة عمل الموظف اليوم في جميع المهام للفريق المحدد"
 		},
-		"CONFIRM_CLOSE_TASK": "يرجى تأكيد رغبتك في إغلاق المهمة"
+		"teamMemberTableHead": {
+			"TEAM_MEMBER": "عضو الفريق",
+			"TASK": "المهمة",
+			"WORKED_ON_TASK": "عمل على المهمة",
+			"ESTIMATE": "التقدير",
+			"ACTION": "الإجراء"
+		},
+		"CONFIRM_CLOSE_TASK": "يرجى تأكيد رغبتك في إغلاق المهمة",
+		"toastMessages": {
+			"TASK_UNASSIGNED": "لم يتم تعيين المهمة",
+			"TASK_ASSIGNED": "تم تعيين المهمة بنجاح",
+			"TASK_ADDED_TO_FAVORITES": "تمت إضافة المهمة إلى المفضلة",
+			"TASK_REMOVED_FROM_FAVORITES": "تمت إزالة المهمة من المفضلة",
+			"TASK_PLANNED_FOR_TODAY": "تم تخطيط المهمة لليوم",
+			"TASK_PLANNED_FOR_TOMORROW": "تم تخطيط المهمة للغد",
+			"TASK_PLANNED_FOR_DATE": "تم تخطيط المهمة للتاريخ المحدد",
+			"TASK_PLAN_FAILED": "فشل في تخطيط المهمة. يرجى المحاولة مرة أخرى.",
+			"TASK_ASSIGNMENT_FAILED": "فشل في تعيين/إلغاء تعيين المهمة. يرجى المحاولة مرة أخرى.",
+			"TASK_FAVORITE_FAILED": "فشل في تحديث المفضلة. يرجى المحاولة مرة أخرى.",
+			"FAVORITE_ITEM_CREATED_SUCCESSFULLY": "تم إنشاء العنصر المفضل بنجاح",
+			"FAVORITE_ITEM_DELETED_SUCCESSFULLY": "تم حذف العنصر المفضل بنجاح"
+		}
 	},
 	"dailyPlan": {
 		"PLAN_FOR_TODAY": "خطة اليوم",
+		"TASK_TIME": "وقت المهمة",
+		"TOTAL_TODAY": "الإجمالي اليوم",
 		"PLAN_FOR_TOMORROW": "خطة الغد",
 		"PLAN_FOR_SOME_DAY": "خطة ليوم ما",
 		"ADD_TASK_TO_PLAN": "أضف هذه المهمة إلى الخطة",
-		"REMOVE_FROM_THIS_PLAN": "إزالة من هذه الخطة"
+		"REMOVE_FROM_THIS_PLAN": "إزالة من هذه الخطة",
+		"CREATE_A_PLAN_FOR_TODAY": "إنشاء خطة لليوم",
+		"TODAY_PLAN_SUB_TITLE": "لا توجد خطة لليوم",
+		"NO_TASK_PLANNED": "لم يتم التخطيط لأي مهمة",
+		"NO_TASK_PLANNED_TODAY": "لم يتم التخطيط لأي مهمة اليوم",
+		"PLANNED_TIME": "الوقت المخطط",
+		"ESTIMATED_TIME": "الوقت المقدر",
+		"TOTAL_TIME_WORKED": "إجمالي الوقت المستغرق",
+		"COMPLETED_TASKS": "المهام المكتملة",
+		"READY": "جاهز",
+		"LEFT": "متبقي",
+		"COMPLETION": "إتمام",
+		"PLANNED_TASKS": "المهمة المخططة",
+		"ESTIMATED": "تقديري",
+		"TOTAL_ESTIMATED": "الإجمالي المقدر",
+		"TOTAL_TASK": "إجمالي المهام",
+		"DAILY_PLAN_DESCRIPTION": "'الخطة اليومية' تساعد في تنظيم عملية العمل لتحقيق أفضل النتائج",
+		"SUGGESTS_TO_ADD_TASK_TO_TODAY_PLAN": "لم تكن هذه المهمة مخططة لخطة اليوم. هل ترغب في إضافة شيء إلى الخطة؟",
+		"planned_tasks_popup": {
+			"warning": {
+				"PLANNED_TIME": "يرجى إضافة الوقت المخطط",
+				"TASKS_ESTIMATION": "يرجى تقدير جميع المهام",
+				"OPTIMIZE_PLAN": "الوقت المقدر الإجمالي يتجاوز الوقت المخطط له، يرجى تحسين خطتك",
+				"PLAN_MORE_TASKS": "يرجى إضافة المزيد من المهام إلى الخطة",
+				"PLEASE_ADD_TASKS": "يرجى إضافة مهام"
+			}
+		},
+		"chang_active_task_popup": {
+			"TITLE": "تغيير المهمة النشطة",
+			"MESSAGE": "أنت على وشك البدء في العمل على خطة اليوم {defaultPlannedTask}، لكن لا تزال لديك مهمة نشطة {activeTask}"
+		}
 	},
 	"form": {
 		"NAME_PLACEHOLDER": "أدخل اسمك",
@@ -587,12 +1087,14 @@
 		"LAST_NAME_PLACEHOLDER": "اسم العائلة",
 		"EMAIL_PLACEHOLDER": "أدخل عنوان بريدك الإلكتروني",
 		"PASSWORD_PLACEHOLDER": "ادخل رقمك السري",
+		"CONFIRM_PASSWORD_PLACEHOLDER": "تأكيد كلمة المرور",
 		"PHONE_PLACEHOLDER": "رقم الهاتف",
 		"ISSUE_NAME_PLACEHOLDER": "اسم القضية",
 		"TEAM_NAME_PLACEHOLDER": "يرجى إدخال اسم فريقك",
 		"TASK_INPUT_PLACEHOLDER": "على ماذا تعمل؟",
 		"TEAM_MEMBER_NAME_PLACEHOLDER": "اسم عضو الفريق",
 		"TEAM_MEMBER_EMAIL_PLACEHOLDER": "عنوان بريد عضو الفريق الإلكتروني",
+		"TEAM_MEMBER_ROLE": "دور عضو الفريق",
 		"COMPLETION_DESCRIPTION": "اكتب الوصف",
 		"UPLOAD_FILES": "تحميل الملفات",
 		"ATTACHMENT_FILE": "ملفات مرفقة",
@@ -600,16 +1102,18 @@
 		"SET_THEME": "تعيين الموضوع",
 		"CHANGE_AVATAR": "تغيير الصورة الرمزية",
 		"SELECT_TEAM_SIZE": "حدد حجم الفريق",
-		"INVALID_ALLOWED_CHARACTER": "قيمة غير صالحة لـ allowedCharacters. استخدم أبجدي أو رقمي أو أبجدي رقمي"
+		"INVALID_ALLOWED_CHARACTER": "قيمة غير صالحة لـ allowedCharacters. استخدم أبجدي أو رقمي أو أبجدي رقمي",
+		"AGREE_TO": "أوافق على"
 	},
 	"layout": {
 		"footer": {
 			"RIGHTS_RESERVED": "جميع الحقوق محفوظة.",
 			"COPY_RIGHT1": "© {date}-حاضر،",
-			"COPY_RIGHT2": "Ever Teams",
+			"COPY_RIGHT2": "{appName}",
 			"COPY_RIGHT4": "إيفر ش.م.م.",
 			"COMPANY_NAME": "إيفر ش.م.م.",
 			"TERMS": "شروط الخدمة",
+			"TERMS_AND_CONDITIONS": "الشروط والأحكام",
 			"PRIVACY_POLICY": "سياسة الخصوصية",
 			"COOKIES": "سياسة ملفات تعريف الارتباط",
 			"BY": "من طرف"
@@ -620,7 +1124,9 @@
 		"ERROR_WHILE_VERIFY_CODE": "حدث خطأ أثناء التحقق من الرمز.",
 		"LENGTH_NUMBER_ERROR": "يجب أن يكون الطول رقمًا وأكبر من 0",
 		"INVALID_ALLOWED_CHARACTER": "قيمة غير صالحة لـ allowedCharacters. استخدم أبجدي أو رقمي أو أبجدي رقمي ",
-		"VALID_EMAIL": "يرجى إدخال بريد إلكتروني صالح"
+		"VALID_EMAIL": "يرجى إدخال بريد إلكتروني صالح",
+		"SELECT_ROLE": "يرجى اختيار دور",
+		"PASSWORDS_DO_NOT_MATCH": "كلمات المرور غير متطابقة"
 	},
 	"placeholders": {
 		"ENTER_TO_VALIDATE": "اضغط إدخال للتحقق"
@@ -639,5 +1145,30 @@
 			"TEAM": "الفريق",
 			"SETTINGS": "الإعدادات"
 		}
+	},
+	"manualTime": {
+		"ADDED_HOURS": "الساعات المضافة",
+		"DATE": "التاريخ",
+		"PICK_A_DATE": "اختر تاريخًا",
+		"START_TIME": "وقت البدء",
+		"END_TIME": "وقت الانتهاء",
+		"TEAM": "فريق",
+		"EMPLOYEE": "موظف",
+		"TASK": "مهمة",
+		"DESCRIPTION": "وصف",
+		"OPTIONAL": "اختياري",
+		"REASON": "السبب",
+		"reasons": {
+			"DEFAULT": "فقط الوقت اليدوي",
+			"LOST_ELECTRICITY": "انقطاع الكهرباء",
+			"LOST_INTERNET": "فقدان الإنترنت",
+			"FORGOT_TO_START_TIMER": "نسيت تشغيل المؤقت",
+			"ERROR": "خطأ",
+			"UNPLANNED_WORK": "عمل غير مخطط له",
+			"TESTED_TIMER": "اختبار المؤقت"
+		}
+	},
+	"timeSlot": {
+		"DELETE_MESSAGE": "هل أنت متأكد أنك تريد حذف فترة الوقت هذه؟"
 	}
 }

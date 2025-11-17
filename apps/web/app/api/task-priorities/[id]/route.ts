@@ -1,9 +1,11 @@
-import { INextParams, ITaskPrioritiesCreate } from '@app/interfaces';
-import { authenticatedGuard } from '@app/services/server/guards/authenticated-guard-app';
-import { deleteTaskPrioritiesRequest, editTaskPrioritiesRequest } from '@app/services/server/requests';
+import { INextParams } from '@/core/types/interfaces/common/data-response';
+import { authenticatedGuard } from '@/core/services/server/guards/authenticated-guard-app';
+import { deleteTaskPrioritiesRequest, editTaskPrioritiesRequest } from '@/core/services/server/requests';
 import { NextResponse } from 'next/server';
+import { ITaskPrioritiesCreate } from '@/core/types/interfaces/task/task-priority';
 
-export async function PUT(req: Request, { params }: INextParams) {
+export async function PUT(req: Request, props: INextParams) {
+	const params = await props.params;
 	const res = new NextResponse();
 
 	if (!params.id) {
@@ -18,7 +20,7 @@ export async function PUT(req: Request, { params }: INextParams) {
 
 	const response = await editTaskPrioritiesRequest({
 		id: params.id,
-		bearer_token: access_token,
+		bearer_token: access_token || '',
 		datas,
 		tenantId
 	});
@@ -26,7 +28,8 @@ export async function PUT(req: Request, { params }: INextParams) {
 	return $res(response.data);
 }
 
-export async function DELETE(req: Request, { params }: INextParams) {
+export async function DELETE(req: Request, props: INextParams) {
+	const params = await props.params;
 	const res = new NextResponse();
 
 	if (!params.id) {

@@ -1,6 +1,63 @@
 {
-	"TITLE": "Ever Teams",
+	"TITLE": "{appName}",
+	"sidebar": {
+		"DASHBOARD": "Dashboard",
+		"FORYOU": "Allgemein",
+		"HOME": "Startseite",
+		"INBOX": "Posteingang",
+		"PROJECTS": "Projekte",
+		"FAVORITES": "Favoriten",
+		"TASKS": "Aufgaben",
+		"MY_TASKS": "Meine Aufgaben",
+		"TEAMTASKS": "Aufgaben des Teams",
+		"MY_WORKS": "Meine Arbeiten",
+		"TIME_AND_ACTIVITY": "Zeit & Aktivität",
+		"WORK_DIARY": "Arbeitsprotokoll",
+		"REPORTS": "Berichte",
+		"TIMESHEETS": "Stundenzettel",
+		"MANUAL_TIME_EDIT": "Manuelle Zeiterfassung",
+		"WEEKLY_LIMIT": "Wöchentliches Limit",
+		"ACTUAL_AND_EXPECTED_HOURS": "Ist- und Soll-Stunden",
+		"PAYMENTS_DUE": "Fällige Zahlungen",
+		"PROJECT_BUDGET": "Projektbudget"
+	},
 	"common": {
+		"APPLICATION": "Anwendung",
+		"TIME_SPENT": "Verbrachte Zeit",
+		"PERCENT_USED": "Prozentsatz genutzt",
+		"NO_ACTIVITY_DATA": "Keine Aktivitätsdaten verfügbar",
+		"SELECT_DIFFERENT_DATE": "Wählen Sie einen anderen Zeitraum oder kommen Sie später zurück",
+		"PENDING_TASKS": "Ausstehende Aufgaben",
+		"RECENT_TASKS": "Aktuelle Aufgaben",
+		"OLDER_TASKS": "Ältere Aufgaben",
+		"SHOW_MORE": "Mehr anzeigen",
+		"TASKS": "Aufgaben",
+		"MEN_HOURS": "Mannstunden",
+		"MEMBERS_WORKED": "Mitglieder gearbeitet",
+		"COLLAPSE_COLUMN": "Spalte einklappen",
+		"EXPAND_COLUMN": "Spalte ausklappen",
+		"START_DATE": "Startdatum",
+		"END_DATE": "Enddatum",
+		"MEMBERS": "Mitglieder",
+		"MANAGERS": "Manager",
+		"EDIT_STATUS": "Status bearbeiten",
+		"ADD_TIME_ENTRY": "Zeiteintrag hinzufügen",
+		"OPT_IN_UPDATES": "Abonnieren Sie Updates und Nachrichten zu {appName}.",
+		"SUBSCRIBE_NEWSLETTER": "Abonnieren Sie unseren Newsletter",
+		"VIEW_PROJECT": "Projekt anzeigen",
+		"SHARE_PROJECT": "Projekt teilen",
+		"DELETE_PROJECT": "Projekt löschen",
+		"DELETE_CONFIRMATION": "Sind Sie sicher, dass Sie dies löschen möchten?",
+		"IRREVERSIBLE_ACTION_WARNING": "Diese Aktion ist irreversibel. Alle zugehörigen Daten gehen verloren.",
+		"SHIFT_TIMING": "Schichtzeiten",
+		"ADD_ANOTHER_PERIOD": "Weitere Periode hinzufügen",
+		"REMOVE_PERIOD": "Periode entfernen",
+		"DATE_AND_TIME": "Datum und Uhrzeit",
+		"NOTES": "Notizen",
+		"CHANGE_STATUS": "Status ändern",
+		"TYPES": "Typen",
+		"LINK_TO_PROJECT": "Projekt verlinken",
+		"SELECT_A_PROJECT": "Projekt auswählen",
 		"ACCEPT": "Akzeptieren",
 		"ACCEPTED": "Akzeptiert",
 		"REJECT": "Ablehnen",
@@ -85,6 +142,10 @@
 		"PUBLIC_TASK_LABEL": "Öffentlich machen",
 		"PRIVATE_TASK_LABEL": "Privat machen",
 		"CREATE_TASK": "Neue Aufgabe erstellen",
+		"REMOVE_FAVORITE_TASK": "Aufgabe aus Favoriten entfernen",
+		"ADD_FAVORITE_TASK": "Aufgabe zu Favoriten hinzufügen",
+		"NO_PROJECT": "Kein Projekt",
+		"NO_FAVORITE_TASK": "Noch keine Favoritenaufgabe",
 		"LINK_TASK": "Verknüpftes Ticket auswählen",
 		"LINK": "Verknüpfen",
 		"LINKS": "Links",
@@ -94,6 +155,7 @@
 		"DESCRIPTION": "Beschreibung",
 		"CHILD_ISSUE_TASK": "Untergeordnetes Ticket auswählen",
 		"CREATE_TEAM": "Neues Team erstellen",
+		"CREATE_PROJECT": "Neues Projekt erstellen",
 		"ALL_TEAMS": "Alle Teams",
 		"VERIFY_ACCOUNT_MSG": "Bitte verifizieren Sie Ihr Konto, bevor Sie die App nutzen",
 		"CREATE_ROLE": "Rolle erstellen",
@@ -150,12 +212,16 @@
 		"EXISTING_MEMBER": "Bereits Mitglied",
 		"NEW_MEMBER": "Mitglied werden",
 		"BACK": "Zurück",
+		"TEAM_MEMBER_EMAIL_ADDRESS": "E-Mail-Adresse des Teammitglieds",
 		"DONT_HAVE_ACCOUNT": "Don't have an account?",
 		"REGISTER": "Register Now!",
 		"JOIN_REQUEST": "Beitrittsanfrage",
 		"PERMISSION": "Berechtigung",
 		"SEARCH": "Suchen",
 		"ADD_PARENT": "Übergeordnet hinzufügen",
+		"PARENT_TASK_ASSIGNED_SUCCESS": "Übergeordnete Aufgabe \"{parentTitle}\" wurde erfolgreich zu \"{childTitle}\" zugewiesen",
+		"PARENT_TASK_ASSIGNMENT_FAILED": "Fehler beim Zuweisen der Aufgabe \"{childTitle}\" zur übergeordneten \"{parentTitle}\"",
+		"PARENT_TASK_ASSIGNMENT_ERROR": "Fehler beim Zuweisen der übergeordneten Aufgabe \"{parentTitle}\" zu Aufgabe \"{childTitle}\". Bitte versuchen Sie es erneut.",
 		"BLOCKS": "Blockiert",
 		"CLONES": "Klone",
 		"DUPLICATES": "Duplikate",
@@ -170,6 +236,8 @@
 		"NO_TASKS": "Keine Aufgaben",
 		"FULL_WIDTH": "Volle Breite",
 		"TASK_INPUT_DISABLED_MESSAGE_WHEN_TIMER_RUNNING": "Bitte stoppen Sie den Timer, bevor Sie die Aufgabe ändern",
+		"TEAM_SWITCH_DISABLED_MESSAGE_WHEN_TIMER_RUNNING": "Bitte stoppen Sie den Timer, bevor Sie das Team wechseln",
+		"CREATE_DISABLED_MESSAGE_WHEN_TIMER_RUNNING": "Bitte stoppen Sie den Timer, bevor Sie neue Elemente erstellen",
 		"COLLABORATE_DIALOG_TITLE": "Zusammenarbeit beginnen",
 		"COLLABORATE_DIALOG_SUB_TITLE": "Mitglied(er) einladen und zusammenarbeiten",
 		"COLLABORATE_DIALOG_FOOTER_MESSAGE": "Meeting oder Board Zusammenarbeit starten",
@@ -198,7 +266,182 @@
 		"WORKING": "Arbeiten",
 		"PAUSED": "Pausiert",
 		"ONLINE": "Online",
-		"SKIP_ADD_LATER": "Später hinzufügen"
+		"SKIP_ADD_LATER": "Später hinzufügen",
+		"DAILYPLAN": "Plan dzienny",
+		"INVITATION_SENT": "Einladung erfolgreich gesendet",
+		"INVITATION_SENT_TO_USER": "Eine Teameinladung wurde an {email} gesendet.",
+		"CALENDAR": "Kalender",
+		"SELECT": "Auswählen",
+		"SAVE_CHANGES": "Änderungen speichern",
+		"plan": {
+			"SINGULAR": "Plan",
+			"PLURAL": "Pläne",
+			"CHOOSE_DATE": "Wählen Sie ein Datum, um einen Plan zu sehen",
+			"PLAN_NOT_FOUND": "Plan nicht gefunden",
+			"FOR_DATE": "PLAN FÜR {date}",
+			"FOR_TODAY": "Heutiger Plan",
+			"FOR_TOMORROW": "Morgenplan",
+			"EDIT_PLAN": "Plan bearbeiten",
+			"TRACKED_TIME": "Verfolgte Zeit",
+			"SEE_PLANS": "Pläne anzeigen",
+			"ADD_PLAN": "Plan hinzufügen",
+			"DELETE_THIS_PLAN": "Diesen Plan löschen"
+		},
+		"DAYOFWEEK": {
+			"Monday": "Montag",
+			"Tuesday": "Dienstag",
+			"Wednesday": "Mittwoch",
+			"Thursday": "Donnerstag",
+			"Friday": "Freitag",
+			"Saturday": "Samstag",
+			"Sunday": "Sonntag"
+		},
+		"teamStats": {
+			"MEMBER": "Mitglied",
+			"MEMBERS_WORKED": "Mitglieder, die gearbeitet haben",
+			"TOTAL_TIME": "Gesamtzeit",
+			"TOTAL_HOURS": "Gesamtstunden",
+			"TRACKED": "Verfolgt",
+			"MANUALLY_ADDED": "Manuell hinzugefügt",
+			"MANUAL": "Manuell",
+			"ACTIVE_TIME": "Aktive Zeit",
+			"IDLE_TIME": "Leerlaufzeit",
+			"IDLE": "Inaktiv",
+			"UNKNOWN_ACTIVITY": "Unbekannte Aktivität",
+			"ACTIVITY_LEVEL": "Aktivitätsniveau",
+			"NO_DATA_AVAILABLE": "Keine Daten verfügbar"
+		},
+		"timesheets": {
+			"SINGULAR": "Stundenzettel",
+			"PLURAL": "Stundenzettel"
+		},
+		"DAYS": {
+			"sun": "So",
+			"mon": "Mo",
+			"tue": "Di",
+			"wed": "Mi",
+			"thu": "Do",
+			"fri": "Fr",
+			"sat": "Sa"
+		},
+		"COPY_ISSUE_LINK": "Problemlink kopieren",
+		"MAKE_A_COPY": "Eine Kopie erstellen",
+		"ASSIGNEE": "Zessionar",
+		"CHANGE_RELATIONS": "Beziehungen ändern",
+		"SET_AS_NEXT": "Als nächstes festlegen",
+		"MOVE_TO": "Verschieben nach",
+		"SELECT_DATE": "Datum auswählen",
+		"SELECT_AND_CLOSE": "Auswählen und schließen",
+		"SORT": "Sortieren",
+		"ICON": "Symbol",
+		"SELECT_ROLE": "Bitte wählen Sie eine Rolle",
+		"ADD_TIME": "Zeit hinzufügen",
+		"VIEW_TIMESHEET": "Zeiterfassung anzeigen",
+		"FILTER_TODAY": "Heute",
+		"FILTER_LAST_7_DAYS": "Letzte 7 Tage",
+		"FILTER_LAST_30_DAYS": "Letzte 30 Tage",
+		"FILTER_THIS_YEAR": "Dieses Jahr {year}",
+		"FILTER_CUSTOM_RANGE": "Benutzerdefinierter Bereich",
+		"CLEAR_FILTER": "Filter löschen",
+		"CLEAR": "Löschen",
+		"APPLY_FILTER": "Filter anwenden",
+		"CREATE_NEW": "Neu erstellen",
+		"NO_RESULT": "Kein Ergebnis",
+		"NO_TEAM_MEMBERS_FOUND": "Keine Teammitglieder gefunden",
+		"NO_TEAM_MEMBERS_FOUND_MESSAGE": "Versuchen Sie, Ihre Suche oder Filter anzupassen, um zu finden, wonach Sie suchen.",
+		"PICK_A_DATE": "Datum auswählen",
+		"THIS_WEEK": "Diese Woche",
+		"LAST_WEEK": "Letzte Woche",
+		"THIS_MONTH": "Diesen Monat",
+		"LAST_MONTH": "Letzten Monat",
+		"LAST_TWO_WEEKS": "Letzte zwei Wochen",
+		"DATE": "Datum",
+		"WEEK": "Woche",
+		"GROUP_BY": "Gruppieren nach",
+		"DAILY_LIMIT": "Tägliches Limit",
+		"WEEKLY_LIMIT": "Wöchentliches Limit",
+		"REPORTS": "Berichte",
+		"LEGEND": "Legende",
+		"COST_BASED": "Kostenbasiert",
+		"HOURS_BASED": "Stundenbasiert",
+		"MANAGER": "Manager",
+		"BUDGET_TYPE": "Budgettyp",
+		"CLEAR_FILTERS": "Filter löschen",
+		"APPLY_FILTERS": "Filter anwenden",
+		"HOURS": "Stunden",
+		"NOT_HOURS_WORKED": "Nicht gearbeitete Stunden",
+		"VIEW": "Ansicht",
+		"VIEW_INFO": "Informationen anzeigen",
+		"SOURCE": "Quelle",
+		"CLIENT": "Kunde",
+		"NO_CLIENT": "Kein Kunde",
+		"SCREENSHOTS": "Screenshots",
+		"TIME_LOG": "Zeitprotokoll",
+		"TO_DO": "Zu erledigen",
+		"MEMBERS_COUNT": "Mitgliederanzahl",
+		"REVIEW": "ÜBERPRÜFUNG",
+		"ARCHIVE": "Archiv",
+		"ARCHIVE_AT": "Archivieren am",
+		"RESTORE": "Wiederherstellen",
+		"HIDE": "Verstecken",
+		"EXPORT": "Exportieren",
+		"PDF": "PDF",
+		"XLSX": "XLSX",
+		"PRODUCTIVE": "Produktiv",
+		"NEUTRAL": "Neutral",
+		"UNPRODUCTIVE": "Unproduktiv",
+		"ACTIVITIES": "Aktivitäten",
+		"DURATION": "Dauer",
+		"PROGRESS": "Fortschritt",
+		"EMPLOYEE": "Mitarbeiter",
+		"NO_MEMBER_DATA": "Keine Mitgliederdaten",
+		"NO_PROJECT_DATA": "Keine Projektdaten",
+		"NO_MEMBER": "Kein Mitglied",
+		"DAILY": "Täglich",
+		"WEEKLY": "Wöchentlich",
+		"ITEMS_SELECTED": "{count} Element(e) ausgewählt",
+		"SELECT_ITEMS": "Elemente auswählen"
+	},
+	"dashboard": {
+		"APPS_URLS_DASHBOARD": "Apps & URLs Dashboard",
+		"TEAM_DASHBOARD": "Team Dashboard",
+		"PRODUCTIVITY_BREAKDOWN": "Produktivitätsaufschlüsselung für {month}",
+		"DAILY": "Täglich",
+		"WEEKLY": "Wöchentlich",
+		"MONTHLY": "Monatlich"
+	},
+	"timeActivity": {
+		"TIME_AND_ACTIVITY": "Zeit und Aktivität",
+		"TOTAL_HOURS": "Gesamtstunden",
+		"AVERAGE_ACTIVITY": "Durchschnittliche Aktivität",
+		"TOTAL_EARNINGS": "Gesamteinnahmen",
+		"TRACKED_HOURS": "Verfolgte Stunden",
+		"EARNINGS": "Einnahmen",
+		"ACTIVITY_LEVEL": "Aktivitätslevel",
+		"NO_ACTIVITY_DATA": "Keine Aktivitätsdaten",
+		"NO_ACTIVITY_DATA_MESSAGE": "Es gibt keine Aktivitätsdaten für den ausgewählten Zeitraum anzuzeigen.",
+		"START_TRACKING_MESSAGE": "Beginnen Sie mit der Zeiterfassung, um die Daten hier zu sehen.",
+		"NO_ACTIVITY": "Keine Aktivität",
+		"UNNAMED_EMPLOYEE": "Unbenannter Mitarbeiter",
+		"NO_TIME_ACTIVITY": "Keine Zeitaktivität",
+		"HOURS_LABEL": "Stunden:",
+		"EARNINGS_LABEL": "Einnahmen:",
+		"AVERAGE_ACTIVITY_LABEL": "Durchschnittliche Aktivität:",
+		"MEMBER_HEADER": "Mitglied ↑",
+		"PROJECT_HEADER": "Projekt ↑",
+		"TRACKED_HOURS_HEADER": "Verfolgte Stunden ↑",
+		"EARNINGS_HEADER": "Einnahmen ↑",
+		"ACTIVITY_LEVEL_HEADER": "Aktivitätslevel ↑",
+		"SHOW_ENTRIES": "{count} anzeigen",
+		"SHOWING_ENTRIES": "Zeige {start} bis {end} von {total} Einträgen",
+		"FIRST": "Erste",
+		"PREVIOUS": "Vorherige",
+		"NEXT": "Nächste",
+		"LAST": "Letzte",
+		"GROUP_BY": "Gruppieren nach",
+		"DATE": "Datum",
+		"VIEW": "Ansicht",
+		"HOURS_ON_DATE": "{hours} Stunden am {date}"
 	},
 	"hotkeys": {
 		"HELP": "Hilfe",
@@ -220,6 +463,15 @@
 		"ALERT_USER_DELETED_FROM_TEAM": "Du wurdest aus dem Team entfernt"
 	},
 	"pages": {
+		"timeLimitReport": {
+			"TIME_SPENT": "Verbrachte Zeit",
+			"LIMIT": "Grenze",
+			"PERCENTAGE_USED": "Prozent verwendet",
+			"REMAINING": "Verbleibend",
+			"GROUP_BY": "Gruppieren nach",
+			"DAILY_LIMIT": "Tägliches Limit",
+			"WEEKLY_LIMIT": "Wöchentliches Limit"
+		},
 		"home": {
 			"BREADCRUMB": "[\"Dashboard\"]",
 			"SENT_EMAIL_VERIFICATION": "Verifizierungscode wurde an Ihre E-Mail gesendet",
@@ -274,7 +526,117 @@
 			"TASK_TITLE_CHARACTER_LIMIT_ERROR_TITLE": "Die Aufgabenbezeichnung konnte nicht aktualisiert werden.",
 			"TASK_TITLE_CHARACTER_LIMIT_ERROR_DESCRIPTION": "Die Aufgabenbezeichnung darf nicht mehr als 255 Zeichen umfassen.",
 			"TASK_IS_ALREADY_EPIC": "Epische Aufgabentypen können nicht geändert werden.",
-			"TASK_HAS_PARENT": "Der Aufgabentyp kann nicht geändert werden, da die Aufgabe bereits ein übergeordnetes Element hat."
+			"TASK_HAS_PARENT": "Der Aufgabentyp kann nicht geändert werden, da die Aufgabe bereits ein übergeordnetes Element hat.",
+			"PROJECT": "Projekt"
+		},
+		"taskStatus": {
+			"DELETE_STATUS_CONFIRMATION": "Sie sind dabei, den Status {statusName} zu löschen, der von aktiven Aufgaben verwendet wird; bitte bestätigen Sie die Aktion"
+		},
+		"projects": {
+			"projectTitle": {
+				"PLURAL": "Projekte",
+				"SINGULAR": "Projekt"
+			},
+			"CREATE_NEW_PROJECT": "Neues Projekt erstellen",
+			"views": {
+				"LIST_VIEW": "Listenansicht",
+				"GRID_VIEW": "Rasteransicht"
+			},
+			"basicInformationForm": {
+				"formFields": {
+					"title": "Projekt Titel",
+					"titlePlaceholder": "Kundenprojekt #1...",
+					"description": "Beschreibung",
+					"datePickerPlaceholder": "Wählen Sie ein Datum",
+					"websiteUrl": "Website URL",
+					"websiteUrlPlaceholder": "https://example.com",
+					"projectThumbnail": "Projekt Vorschaubild",
+					"uploadPhoto": "Foto hochladen"
+				},
+				"errors": {
+					"titleRequired": "Der Projekttitel ist erforderlich.",
+					"titleLength": "Der Projekttitel muss zwischen 3 und 100 Zeichen liegen.",
+					"invalidWebsiteUrl": "Ungültige Website-URL.",
+					"fileSizeLimit": "Die Dateigröße muss kleiner als 5 MB sein.",
+					"fileFormatLimit": "Nur JPG- und PNG-Formate sind erlaubt.",
+					"startDateRequired": "Startdatum ist erforderlich.",
+					"endDateRequired": "Enddatum ist erforderlich.",
+					"endDateAfterStart": "Das Enddatum muss nach dem Startdatum liegen.",
+					"invalidUrl": "Bitte geben Sie eine gültige URL ein.",
+					"uploadError": "Beim Hochladen des Projektbildes ist ein Fehler aufgetreten, bitte versuche es erneut!"
+				},
+				"common": {
+					"search": "Suchen ...",
+					"typeNew": "Neues eingeben ...",
+					"addNew": "Neu hinzufügen",
+					"uploadingImage": "Projektbild wird hochgeladen"
+				}
+			},
+			"financialSettingsForm": {
+				"formFields": {
+					"budgetType": "Budgettyp",
+					"budgetTypePlaceholder": "Wählen Sie einen Budgettyp",
+					"budgetAmount": "Budgetbetrag",
+					"budgetAmountPlaceholder": "10 000$...",
+					"currency": "Währungsauswahl",
+					"currencyPlaceholder": "Wählen Sie eine Währung...",
+					"billing": "Abrechnungsart",
+					"billingPlaceholder": "Wählen Sie einen Intervall..."
+				}
+			},
+			"categorizationForm": {
+				"formFields": {
+					"labels": "Bezeichnungen",
+					"labelsPlaceholder": "Bezeichnungen auswählen...",
+					"tags": "Tags",
+					"tagsPlaceholder": "Tags auswählen...",
+					"colorCode": "Farbcode"
+				}
+			},
+			"teamAndRelationsForm": {
+				"formFields": {
+					"assignMembers": "Mitglieder & Manager zuweisen",
+					"noMembers": "Keine Mitglieder oder Manager",
+					"addMember": "Mitglied hinzufügen",
+					"selectMember": "Mitglied auswählen...",
+					"selectRole": "Rolle auswählen...",
+					"relations": "Beziehungen",
+					"noRelations": "Keine Beziehungen",
+					"addRelation": "Beziehung hinzufügen",
+					"selectProject": "Projekt auswählen...",
+					"selectRelationType": "Beziehungstyp auswählen..."
+				}
+			},
+			"addOrEditModal": {
+				"steps": {
+					"createProject": "Projekt erstellen",
+					"financialSettings": "Finanzeinstellungen",
+					"categorization": "Kategorisierung",
+					"teamAndRelations": "Team & Beziehungen"
+				}
+			},
+			"deleteModal": {
+				"title": "Ausgewähltes löschen?",
+				"description": "Sie sind dabei, dieses Projekt dauerhaft zu löschen. Klicken Sie auf 'Löschen', um die Aktion zu bestätigen"
+			},
+			"archiveModal": {
+				"title": "{projectName} archivieren?",
+				"description": "{affectedTasksCount} Aufgaben werden durch das Archivieren von {projectName} betroffen sein."
+			},
+			"restoreModal": {
+				"title": "Projekt wiederherstellen",
+				"description": "Sind Sie sicher, dass Sie {projectName} wiederherstellen möchten?"
+			},
+			"bulkActions": {
+				"bulkArchiveModal": {
+					"title": "Archivieren {projectsCount} Projekte",
+					"description": "Sind Sie sicher, dass Sie archivieren möchten"
+				},
+				"bulkRestoreModal": {
+					"title": "Wiederherstellen {projectsCount} Projekte",
+					"description": "Sind Sie sicher, dass Sie wiederherstellen möchten"
+				}
+			}
 		},
 		"auth": {
 			"SEND_CODE": "Code senden",
@@ -286,13 +648,19 @@
 			"INPUT_INVITE_CODE": "Einladungscode eingeben.",
 			"INPUT_INVITE_CODE_DESC": "Geben Sie den Einladungscode ein, den wir Ihnen per E-Mail geschickt haben.",
 			"INVALID_INVITE_CODE_MESSAGE": "Ungültiger Code",
-			"WELCOME_TEAMS": "Willkommen bei Ever Teams",
+			"WELCOME_TEAMS": "Willkommen bei {appName}",
 			"COVER_TITLE": "Verfolgen Sie den Arbeitsfortschritt Ihrer Teams in Echtzeit!",
 			"COVER_DESCRIPTION": "All-In-One Work & Workforce Management, Time Management, Time Tracking, Activity Tracking, Productivity Tracking & Metrics, Projects / Tasks & Issues Management, Organizations & Teams, Integrations (GitHub, JIRA, ...) and More!",
 			"LOGIN": "Anmelden",
 			"SELECT_WORKSPACE": "Arbeitsbereich auswählen",
 			"ENTER_EMAIL": "E-Mail-Adresse eingeben",
-			"WORKSPACES_NOT_FOUND": "Keine Arbeitsbereiche gefunden"
+			"WORKSPACES_NOT_FOUND": "Keine Arbeitsbereiche gefunden",
+			"INVALID_CODE_TRY_AGAIN": "Ungültiger Code. Bitte versuchen Sie es erneut.",
+			"EMPTY_WORKSPACE_WARNING_TITLE": "Dieser Arbeitsbereich hat keine Teams",
+			"EMPTY_WORKSPACE_WARNING_MESSAGE": "Sie werden nach der Anmeldung aufgefordert, ein Team zu erstellen.",
+			"NO_TEAMS_BADGE": "Keine Teams",
+			"TEAM_COUNT_SINGULAR": "Team",
+			"TEAM_COUNT_PLURAL": "Teams"
 		},
 		"authPasscode": {
 			"HEADING_TITLE": "Bestehendem Team beitreten",
@@ -316,6 +684,7 @@
 			"HEADING_TITLE": "Neues Team erstellen",
 			"HEADING_DESCRIPTION": "Bitte geben Sie die Details für Ihr neues Team ein, um ein neues Team zu erstellen.",
 			"LOADING_TEXT": "Wir erstellen gerade Ihren neuen Arbeitsbereich, bitte warten...",
+			"LOADING_WORKSPACE": "Wir laden den Arbeitsbereich, bitte warten...",
 			"REDIRECT_TO_WORSPACE_LOADING": "Weiterleitung zu Ihrem Arbeitsbereich...",
 			"VERIFY_EMAIL_LOADING_TEXT": "Wir verifizieren gerade Ihre E-Mail, bitte warten...",
 			"INPUT_TEAM_NAME": "Teamnamen eingeben",
@@ -352,7 +721,7 @@
 			"TEAM_NAME": "Teamname",
 			"TEAM_TYPE": "Teamtyp",
 			"TIME_TRACKING": "Zeiterfassung",
-			"REQUIRE_PLAN_TO_TRACK": "Verlangt einen Plan zur Verfolgung",
+			"ENFORCE_PLAN": "Plan erzwingen",
 			"ADD_NEW_MEMBER": "Neues Mitglied hinzufügen",
 			"MANAGE_ASSIGNEES": "Zugewiesene verwalten",
 			"SEARCH_MEMBER": "Mitglied suchen",
@@ -420,7 +789,8 @@
 			"VERSIONS": "Versionen",
 			"LIST_OF_VERSONS": "Liste der Versionen",
 			"ISSUETYPE": "Tickettypen",
-			"DEFAULT_ISSUE_TYPE": "Default Issue Type",
+			"DEFAULT_ISSUE_TYPE": "Standardproblemtyp",
+			"NO_DEFAULT_ISSUE_TYPE": "Kein Standardproblemtyp",
 			"LIST_OF_ISSUES": "Liste der Tickets",
 			"RELATED_ISSUE_TYPE": "Verwandte Tickettypen",
 			"LIST_OF_RELATED_TYPE": "Liste verwandter Typen",
@@ -445,7 +815,9 @@
 			"ROLES_POSITIONS_CHANGE": "Rollen-/Positionsänderung",
 			"VIEW_DETAILS": "Details anzeigen",
 			"NO_INVITATIONS": "Es gibt derzeit keine Einladungen!",
-			"NO_MEMBERS": "Es gibt derzeit keine Mitglieder!"
+			"NO_MEMBERS": "Es gibt derzeit keine Mitglieder!",
+			"GO_TO_PERSONAL_SETTINGS": "Zu den persönlichen Einstellungen gehen",
+			"SHARE_MEMBERS_PROFILE_VIEWS": "Profilansichten von Mitgliedern teilen"
 		},
 		"invite": {
 			"HEADING_TITLE": "Mitglied in Ihr Team einladen",
@@ -461,6 +833,25 @@
 				"POSITION": "Position",
 				"DATE_AND_TIME_REQUEST": "Datum & Uhrzeit der Anfrage",
 				"CV_OR_ATTACHMENT": "Lebenslauf / Anhang"
+			},
+			"acceptInvite": {
+				"ACCEPT_INVITATION_TO_TEAM": "Einladung zum Team {team} annehmen",
+				"USER_DETAILS": "Benutzerdetails",
+				"COMPLETE_REGISTRATION": "Vervollständigen Sie Ihre Registrierung {userEmail}",
+				"messages": {
+					"INVALID_INVITATION": {
+						"TITLE": "Diese Einladung ist nicht mehr gültig",
+						"DESCRIPTION": "Bitte wenden Sie sich an den Workspace-Administrator, um eine neue anzufordern. Entweder haben Sie eine falsche URL eingegeben oder die Einladung ist abgelaufen"
+					},
+					"WORKSPACE_NOT_EXIST": {
+						"TITLE": "Dieser Workspace existiert nicht mehr",
+						"DESCRIPTION": "Bitte wenden Sie sich an den Workspace-Administrator, um eine neue anzufordern"
+					}
+				},
+				"buttons": {
+					"RETURN_TO_DASHBOARD": "Zurück zum Dashboard",
+					"CREATE_NEW_WORKSPACE": "Neuen Workspace erstellen"
+				}
 			}
 		},
 		"permissions": {
@@ -479,7 +870,9 @@
 		},
 		"offline": {
 			"HEADING_TITLE": "Netzwerk getrennt!",
-			"HEADING_DESCRIPTION": "Sie sind derzeit offline, bitte überprüfen Sie Ihre Internetverbindung..."
+			"HEADING_SUB_DESCRIPTION": "Ups, wir haben Sie verloren. Keine Sorge, Ihre Zeit wird weiterhin erfasst.",
+			"HEADING_DESCRIPTION": "Sie können in der Web-App weiterarbeiten, sobald Ihre Verbindung wiederhergestellt ist.",
+			"STATUS_NETWORK": "Offline!"
 		},
 		"error": {
 			"TITLE": "Error !",
@@ -487,15 +880,48 @@
 			"HEADING_DESCRIPTION": "If the problem persists, send a distress signal to our support team."
 		},
 		"maintenance": {
-			"HEADING_TITLE": "We zijn in onderhoud ",
-			"HEADING_DESCRIPTION": "Momenteel zijn wij onze website aan het vernieuwen om u nog beter van dienst te kunnen zijn. Kom later nog eens terug."
+			"HEADING_TITLE": "Wir führen Wartungsarbeiten durch",
+			"HEADING_DESCRIPTION": "Wir aktualisieren derzeit unsere Website, um Ihnen einen noch besseren Service bieten zu können. Bitte versuchen Sie es später erneut."
+		},
+		"timesheet": {
+			"TIMESHEET_TITLE": "Zeiterfassung",
+			"TIMESHEET_VIEW_DETAILS": "Details anzeigen",
+			"TIMESHEET_ACTION_APPROVE_SELECTED": "Ausgewählte genehmigen",
+			"TIMESHEET_ACTION_REJECT_SELECTED": "Ausgewählte ablehnen",
+			"TIMESHEET_ACTION_DELETE_SELECTED": "Ausgewählte löschen",
+			"HEADING_DESCRIPTION": "Dies ist Ihr persönliches Zeiterfassungs-Dashboard, das Ihnen zeigt, was jetzt Ihre Aufmerksamkeit erfordert.",
+			"GREETINGS": {
+				"GOOD_MORNING": "Guten Morgen",
+				"GOOD_AFTERNOON": "Guten Nachmittag",
+				"GOOD_EVENING": "Guten Abend"
+			},
+			"VIEWS": {
+				"LIST": "Listenansicht",
+				"CALENDAR": "Kalenderansicht"
+			},
+			"BILLABLE": {
+				"YES": "Ja",
+				"NO": "Nein",
+				"BILLABLE": "ABRECHNUNGSFÄHIG"
+			},
+			"LOADING": "Lade Zeiterfassungsdaten...",
+			"NO_ENTRIES_FOUND": "Keine Zeiterfassungseinträge gefunden",
+			"YOU_ARE_ABOUT_TO_REJECT_ENTRY": "Sie sind dabei, den ausgewählten Eintrag abzulehnen. Möchten Sie fortfahren?",
+			"ALL_TASKS": "Alle Aufgaben",
+			"PENDING": "Ausstehend",
+			"APPROVED": "Genehmigt",
+			"IN_REVIEW": "In Überprüfung",
+			"DRAFT": "Entwurf",
+			"REJECTED": "Abgelehnt"
 		}
 	},
 	"timer": {
-		"ACTIVE": "Aktiv",
-		"APPS": "Apps",
-		"ARCHIVED": "Archiviert",
 		"START_TIMER": "Bitte wählen oder erstellen Sie eine neue Aufgabe, um die Zeit zu tracken oder einen Plan erstellen",
+		"ALREADY_TRACKING_MESSAGE": "Sie verfolgen bereits die Zeit in einem anderen Tab oder Gerät.",
+		"TASK_CLOSED": "Aufgabe ist geschlossen",
+		"STARTING_TIMER": "Timer wird gestartet...",
+		"TIMER_STARTED": "Timer erfolgreich gestartet",
+		"TIMER_START_FAILED": "Timer konnte nicht gestartet werden",
 		"TEAM_SWITCH": {
 			"STOPPED_TIMER_TOAST_TITLE": "Timer gestoppt",
 			"STOPPED_TIMER_TOAST_DESCRIPTION": "Timer wegen Teamwechsel gestoppt"
@@ -503,6 +929,9 @@
 		"ESTIMATION": {
 			"ESTIMATE_LABEL": "Schätzen"
 		},
+		"ACTIVE": "Aktiv",
+		"APPS": "Apps",
+		"ARCHIVED": "Archiviert",
 		"INACTIVE": "Inaktiv",
 		"KEYBOARD": "Tastatur",
 		"MOUSE": "Maus",
@@ -531,11 +960,15 @@
 			"WORK_TIME_PLANNED_PLACEHOLDER": "Für heute geplante Arbeitszeit",
 			"TASKS_WITH_NO_ESTIMATIONS": "Taks ohne Zeitvorgaben",
 			"START_WORKING_BUTTON": "Mit der Arbeit beginnen",
+			"TIMER_RUNNING": "Der Timer läuft bereits",
 			"WARNING_PLAN_ESTIMATION": "Bitte korrigieren Sie die geplanten Arbeitsstunden oder schätzen Sie die Aufgabe(n) neu ein."
-		}
+		},
+		"VISITED_SITES": "Besuchte Seiten",
+		"NO_VISITED_SITE_MESSAGE": "Es gibt keine besuchten Seiten"
 	},
 	"task": {
 		"TITLE": "Aufgabe",
+		"TITLE_PLURAL": "Aufgaben",
 		"ASSIGN_NEW_TASK": "Neue Aufgabe zuweisen",
 		"ASSIGNED_BY": "Zugewiesen von",
 		"NO_ONE_FOR_TASK": "Niemand dieser Aufgabe zugewiesen",
@@ -553,7 +986,13 @@
 			"WORKED_DESCRIPTION": "Dieser Tab zeigt alle Aufgaben, an denen Sie gearbeitet haben",
 			"ASSIGNED_DESCRIPTION": "Dieser Tab zeigt alle Aufgaben, die Ihnen zugewiesen sind",
 			"UNASSIGNED_DESCRIPTION": "Dieser Tab zeigt alle Aufgaben, die Ihnen nicht zugewiesen sind",
-			"NO_TASK_USER_ASSIGNED": "Niemandem dieser Aufgabe zugewiesen"
+			"NO_TASK_USER_ASSIGNED": "Niemandem dieser Aufgabe zugewiesen",
+			"DAILYPLAN_DESCRIPTION": "Diese Registerkarte zeigt alle Ihre geplanten Aufgaben",
+			"TODAY_TASKS": "Heutige Aufgaben",
+			"FUTURE_TASKS": "Zukünftige Aufgaben",
+			"PAST_TASKS": "Vergangene Aufgaben",
+			"ALL_TASKS": "Alle Aufgaben",
+			"OUTSTANDING": "Ausstehend"
 		},
 		"taskTableHead": {
 			"TASK_NAME": "Name",
@@ -572,26 +1011,82 @@
 			"TOTAL_WORKED_TODAY_HEADER_TOOLTIP": "Wie viele Stunden hat der Mitarbeiter heute und insgesamt an der Aufgabe gearbeitet",
 			"WORKED_ON_TASK_HEADER_TOOLTIP": "Wie viele Stunden hat der Mitarbeiter heute an allen Aufgaben für das ausgewählte Team gearbeitet"
 		},
-		"CONFIRM_CLOSE_TASK": "Bitte bestätigen Sie, ob Sie die Aufgabe schließen möchten"
+		"teamMemberTableHead": {
+			"TEAM_MEMBER": "Teammitglied",
+			"TASK": "Aufgabe",
+			"WORKED_ON_TASK": "Gearbeitet an Aufgabe",
+			"ESTIMATE": "Schätzung",
+			"ACTION": "Aktion"
+		},
+		"CONFIRM_CLOSE_TASK": "Bitte bestätigen Sie, ob Sie die Aufgabe schließen möchten",
+		"toastMessages": {
+			"TASK_UNASSIGNED": "Aufgabe nicht zugewiesen",
+			"TASK_ASSIGNED": "Aufgabe erfolgreich zugewiesen",
+			"TASK_ADDED_TO_FAVORITES": "Aufgabe zu Favoriten hinzugefügt",
+			"TASK_REMOVED_FROM_FAVORITES": "Aufgabe aus Favoriten entfernt",
+			"TASK_PLANNED_FOR_TODAY": "Aufgabe für heute geplant",
+			"TASK_PLANNED_FOR_TOMORROW": "Aufgabe für morgen geplant",
+			"TASK_PLANNED_FOR_DATE": "Aufgabe für ausgewähltes Datum geplant",
+			"TASK_PLAN_FAILED": "Aufgabenplanung fehlgeschlagen. Bitte versuchen Sie es erneut.",
+			"TASK_ASSIGNMENT_FAILED": "Aufgabenzuweisung/-entfernung fehlgeschlagen. Bitte versuchen Sie es erneut.",
+			"TASK_FAVORITE_FAILED": "Favoriten-Update fehlgeschlagen. Bitte versuchen Sie es erneut.",
+			"FAVORITE_ITEM_CREATED_SUCCESSFULLY": "Favorit erfolgreich erstellt",
+			"FAVORITE_ITEM_DELETED_SUCCESSFULLY": "Favorit erfolgreich gelöscht"
+		}
 	},
 	"dailyPlan": {
 		"PLAN_FOR_TODAY": "Plan für heute",
+		"TASK_TIME": "aufgabenzeit",
+		"TOTAL_TODAY": "Gesamt Heute",
 		"PLAN_FOR_TOMORROW": "Plan für morgen",
 		"PLAN_FOR_SOME_DAY": "Plan für irgendeinen Tag",
 		"ADD_TASK_TO_PLAN": "Diese Aufgabe zum Plan hinzufügen",
-		"REMOVE_FROM_THIS_PLAN": "Aus diesem Plan entfernen"
+		"REMOVE_FROM_THIS_PLAN": "Aus diesem Plan entfernen",
+		"CREATE_A_PLAN_FOR_TODAY": "Erstellen Sie einen Plan für heute",
+		"TODAY_PLAN_SUB_TITLE": "Es gibt keinen Plan für heute",
+		"NO_TASK_PLANNED": "Keine Aufgabe geplant",
+		"NO_TASK_PLANNED_TODAY": "Keine Aufgabe für heute geplant",
+		"PLANNED_TIME": "Geplante Zeit",
+		"ESTIMATED_TIME": "Geschätzte Zeit",
+		"TOTAL_TIME_WORKED": "Gesamtarbeitszeit",
+		"COMPLETED_TASKS": "Abgeschlossene Aufgaben",
+		"READY": "Bereit",
+		"LEFT": "Übrig",
+		"COMPLETION": "Abschluss",
+		"PLANNED_TASKS": "Geplante Aufgabe",
+		"ESTIMATED": "Geschätzt",
+		"TOTAL_ESTIMATED": "Gesamtschätzung",
+		"TOTAL_TASK": "Gesamte Aufgaben",
+		"DAILY_PLAN_DESCRIPTION": "'Tagesplan' hilft, den Arbeitsprozess zu organisieren, um die besten Ergebnisse zu erzielen",
+		"SUGGESTS_TO_ADD_TASK_TO_TODAY_PLAN": "Deze taak was niet gepland voor het plan van vandaag. Wilt u iets toevoegen aan het plan?",
+		"planned_tasks_popup": {
+			"warning": {
+				"PLANNED_TIME": "Bitte fügen Sie die geplante Zeit hinzu",
+				"TASKS_ESTIMATION": "Bitte schätzen Sie alle Aufgaben",
+				"OPTIMIZE_PLAN": "Die geschätzte Gesamtzeit übersteigt Ihre geplante Zeit, bitte optimieren Sie Ihren Plan",
+				"PLAN_MORE_TASKS": "Bitte fügen Sie dem Plan mehr Aufgaben hinzu",
+				"PLEASE_ADD_TASKS": "Bitte fügen Sie Aufgaben hinzu"
+			}
+		},
+		"chang_active_task_popup": {
+			"TITLE": "Aktive Aufgabe ändern",
+			"MESSAGE": "Sie sind dabei, mit dem heutigen Plan {defaultPlannedTask} zu beginnen, haben aber noch eine aktive Aufgabe {activeTask}"
+		}
 	},
 	"form": {
 		"NAME_PLACEHOLDER": "Ihren Namen eingeben",
 		"FIRST_NAME_PLACEHOLDER": "Vorname",
 		"LAST_NAME_PLACEHOLDER": "Nachname",
 		"EMAIL_PLACEHOLDER": "Ihre E-Mail-Adresse eingeben",
+		"PASSWORD_PLACEHOLDER": "Geben Sie Ihr Passwort ein",
+		"CONFIRM_PASSWORD_PLACEHOLDER": "Bestätigen Sie Ihr Passwort",
 		"PHONE_PLACEHOLDER": "Telefonnummer",
 		"ISSUE_NAME_PLACEHOLDER": "Ticketname",
 		"TEAM_NAME_PLACEHOLDER": "Bitte geben Sie den Teamnamen ein",
 		"TASK_INPUT_PLACEHOLDER": "Woran arbeiten Sie?",
 		"TEAM_MEMBER_NAME_PLACEHOLDER": "Name des Teammitglieds",
 		"TEAM_MEMBER_EMAIL_PLACEHOLDER": "E-Mail-Adresse des Teammitglieds",
+		"TEAM_MEMBER_ROLE": "Rolle des Teammitglieds",
 		"COMPLETION_DESCRIPTION": "Beschreibung schreiben",
 		"UPLOAD_FILES": "Dateien hochladen",
 		"ATTACHMENT_FILE": "Angehängte Dateien",
@@ -600,16 +1095,17 @@
 		"CHANGE_AVATAR": "Avatar ändern",
 		"SELECT_TEAM_SIZE": "Teamgröße auswählen",
 		"INVALID_ALLOWED_CHARACTER": "Ungültiger Wert für allowedCharacters. Verwenden Sie alpha, numeric oder alphanumeric",
-		"PASSWORD_PLACEHOLDER": "Geben Sie Ihr Passwort ein"
+		"AGREE_TO": "Zustimmen zu"
 	},
 	"layout": {
 		"footer": {
 			"RIGHTS_RESERVED": "Alle Rechte vorbehalten.",
 			"COPY_RIGHT1": "© {date}-Gegenwart,",
-			"COPY_RIGHT2": "Ever Teams",
+			"COPY_RIGHT2": "{appName}",
 			"COPY_RIGHT4": "Ever Co.",
 			"COMPANY_NAME": "Ever Co. LTD.",
 			"TERMS": "Nutzungsbedingungen",
+			"TERMS_AND_CONDITIONS": "Allgemeine Geschäftsbedingungen",
 			"PRIVACY_POLICY": "Datenschutzrichtlinie",
 			"COOKIES": "Cookie-Richtlinie",
 			"BY": "Von"
@@ -620,7 +1116,9 @@
 		"ERROR_WHILE_VERIFY_CODE": "Fehler beim Verifizieren des Codes.",
 		"LENGTH_NUMBER_ERROR": "Die Länge muss eine Zahl größer als 0 sein",
 		"INVALID_ALLOWED_CHARACTER": "Ungültiger Wert für allowedCharacters. Verwenden Sie alpha, numeric oder alphanumeric",
-		"VALID_EMAIL": "Bitte geben Sie eine gültige E-Mail-Adresse ein"
+		"VALID_EMAIL": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+		"SELECT_ROLE": "Bitte wählen Sie eine Rolle aus",
+		"PASSWORDS_DO_NOT_MATCH": "Passwörter stimmen nicht überein"
 	},
 	"placeholders": {
 		"ENTER_TO_VALIDATE": "Enter drücken, um zu validieren"
@@ -639,5 +1137,30 @@
 			"TEAM": "Team",
 			"SETTINGS": "Einstellungen"
 		}
+	},
+	"manualTime": {
+		"ADDED_HOURS": "Hinzugefügte Stunden",
+		"DATE": "Datum",
+		"PICK_A_DATE": "Datum auswählen",
+		"START_TIME": "Startzeit",
+		"END_TIME": "Endzeit",
+		"TEAM": "Team",
+		"EMPLOYEE": "Mitarbeiter",
+		"TASK": "Aufgabe",
+		"DESCRIPTION": "Beschreibung",
+		"OPTIONAL": "Optional",
+		"REASON": "Grund",
+		"reasons": {
+			"DEFAULT": "Nur manuelle Zeit",
+			"LOST_ELECTRICITY": "Stromausfall",
+			"LOST_INTERNET": "Internetausfall",
+			"FORGOT_TO_START_TIMER": "Timer vergessen zu starten",
+			"ERROR": "Fehler",
+			"UNPLANNED_WORK": "Ungeplante Arbeit",
+			"TESTED_TIMER": "Timer getestet"
+		}
+	},
+	"timeSlot": {
+		"DELETE_MESSAGE": "Möchten Sie diesen Zeitraum wirklich löschen?"
 	}
 }

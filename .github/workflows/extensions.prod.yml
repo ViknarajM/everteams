@@ -1,14 +1,14 @@
-name: 'Extensions Build & Publish Prod'
+name: "Extensions Build & Publish Prod"
 on:
   push:
     branches:
       - main
     paths:
-      - '.deploy/extensions/**'
-      - '.github/workflows/extensions.prod.yml'
-      - 'apps/extensions/**'
-      - 'package.json'
-      - 'yarn.lock'
+      - ".deploy/extensions/**"
+      - ".github/workflows/extensions.prod.yml"
+      - "apps/extensions/**"
+      - "package.json"
+      - "yarn.lock"
 
 concurrency:
   group: ${{ github.ref }}-${{ github.workflow }}
@@ -16,15 +16,15 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubicloud-standard-2
     steps:
       - uses: actions/checkout@v4
 
       - name: Use Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20.11.1'
-          cache: 'yarn'
+          node-version: "20.19.0"
+          cache: "yarn"
 
       - name: Install Packages
         run: |

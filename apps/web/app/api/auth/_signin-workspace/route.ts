@@ -1,14 +1,16 @@
-import { authFormValidate } from '@app/helpers/validations';
+import { authFormValidate } from '@/core/lib/helpers/validations';
 import {
 	acceptInviteRequest,
 	getAllOrganizationTeamRequest,
 	getUserOrganizationsRequest,
 	signInWorkspaceRequest,
 	verifyInviteCodeRequest
-} from '@app/services/server/requests';
-import { generateToken, setAuthCookies, setNoTeamPopupShowCookie } from '@app/helpers';
-import { ILoginResponse } from '@app/interfaces';
+} from '@/core/services/server/requests';
+import { generateToken, setAuthCookies, setNoTeamPopupShowCookie } from '@/core/lib/helpers/index';
 import { NextResponse } from 'next/server';
+import { IOrganizationTeam } from '@/core/types/interfaces/team/organization-team';
+import { IAuthResponse } from '@/core/types/interfaces/auth/auth';
+import { APP_NAME } from '@/core/constants/config/constants';
 
 export async function POST(req: Request) {
 	try {
@@ -19,8 +21,10 @@ export async function POST(req: Request) {
 			token: string;
 			teamId: string;
 			code: string;
+			defaultTeamId?: IOrganizationTeam['id'];
+			lastTeamId?: IOrganizationTeam['id'];
 		};
-		let loginResponse: ILoginResponse | null = null;
+		let loginResponse: IAuthResponse | null = null;
 
 		const { errors, valid: formValid } = authFormValidate(['email'], body as any);
 
@@ -101,14 +105,14 @@ export async function POST(req: Request) {
 				return NextResponse.json(
 					{
 						errors: {
-							email: 'Your account is not yet ready to be used on the Ever Teams Platform'
+							email: `Your account is not yet ready to be used on the ${APP_NAME} Platform`
 						}
 					},
 					{ status: 401 }
 				);
 			}
 			const { data: teams } = await getAllOrganizationTeamRequest(
-				{ tenantId, organizationId: organization.organizationId },
+				{ tenantId, organizationId: organization.organizationId || '' },
 				access_token
 			);
 
@@ -124,7 +128,7 @@ export async function POST(req: Request) {
 					},
 					teamId: team?.id,
 					tenantId,
-					organizationId: organization?.organizationId,
+					organizationId: organization?.organizationId || '',
 					languageId: 'en', // TODO: not sure what should be here
 					noTeamPopup: true,
 					userId
@@ -134,8 +138,8 @@ export async function POST(req: Request) {
 			return NextResponse.json({ team, loginResponse });
 		}
 		// Accept Invite Flow End
-
-		const { data } = await signInWorkspaceRequest(body.email, body.token);
+		const { email, token, defaultTeamId, lastTeamId } = body;
+		const { data } = await signInWorkspaceRequest({ email, token, defaultTeamId, lastTeamId });
 
 		/**
 		 * Get the first team from first organization
@@ -152,7 +156,7 @@ export async function POST(req: Request) {
 			return NextResponse.json(
 				{
 					errors: {
-						email: 'Your account is not yet ready to be used on the Ever Teams Platform'
+						email: `Your account is not yet ready to be used on the ${APP_NAME} Platform`
 					}
 				},
 				{ status: 400 }
@@ -167,7 +171,7 @@ export async function POST(req: Request) {
 				},
 				teamId: body.teamId,
 				tenantId,
-				organizationId: organization?.organizationId,
+				organizationId: organization?.organizationId || '',
 				languageId: 'en', // TODO: not sure what should be here
 				noTeamPopup: true,
 				userId

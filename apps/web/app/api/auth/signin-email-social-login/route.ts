@@ -1,10 +1,10 @@
-import { signWithSocialLoginsRequest } from '@app/services/server/requests';
-import { ProviderEnum } from '@app/services/server/requests/OAuth';
+import { signWithSocialLoginsRequest } from '@/core/services/server/requests';
+import { EProvider } from '@/core/types/generics/enums/social-accounts';
 
 import { NextResponse } from 'next/server';
 
 export async function POST(req: Request) {
-	const body = (await req.json()) as { provider: ProviderEnum; access_token: string };
+	const body = (await req.json()) as { provider: EProvider; access_token: string };
 
 	const { data } = await signWithSocialLoginsRequest(body.provider, body.access_token);
 

@@ -6,16 +6,15 @@ import {
   ServerComponent,
   UpdaterComponent,
   AboutComponent,
-  GeneralComponent,
 } from '../components';
 import {
   IUpdaterStates,
   IUpdateSetting,
   IServerSetting,
   IPopup,
-  ILanguages,
   ISideMenu,
 } from '../libs/interfaces';
+import { useTranslation } from 'react-i18next';
 
 export function Setting() {
   const [menus, setMenu] = useState<ISideMenu[]>([
@@ -35,22 +34,12 @@ export function Setting() {
       isActive: false,
     },
   ]);
+  const { t } = useTranslation();
 
   const [updateSetting, setUpdateSetting] = useState<IUpdateSetting>({
     autoUpdate: false,
-    updateCheckPeriode: '180',
+    updateCheckPeriod: '180',
   });
-
-  const [langs, setLangs] = useState<ILanguages[]>([
-    {
-      code: 'en',
-      label: 'English',
-    },
-    {
-      code: 'bg',
-      label: 'Bulgarian',
-    },
-  ]);
 
   const [lng, setLng] = useState<string>('en');
 
@@ -64,11 +53,13 @@ export function Setting() {
 
   const [popupServer, setPopupServer] = useState<IPopup>({
     isShow: false,
+    isDialog: false,
     type: 'none',
   });
 
   const [popupUpdater, setPopupUpdater] = useState<IPopup>({
     isShow: false,
+    isDialog: false,
     type: 'none',
   });
 
@@ -85,11 +76,6 @@ export function Setting() {
       return menu;
     });
     setMenu(newMenu);
-  };
-
-  const changeLanguage = (lang: ILanguages) => {
-    sendingMessageToMain(lang.code, SettingPageTypeMessage.langChange);
-    setLng(lang.code);
   };
 
   const saveSettingUpdate = (data: IUpdateSetting) => {
@@ -136,6 +122,11 @@ export function Setting() {
     setPopupServer((prevData) => ({ ...prevData, isShow: !prevData.isShow }));
   };
 
+  const restartServer = () => {
+    setPopupServer((prevData) => ({ ...prevData, isShow: !prevData.isShow }));
+    sendingMessageToMain({}, SettingPageTypeMessage.restartServer);
+  };
+
   const setPopupUpdaterState = () => {
     setPopupUpdater((prevData) => ({ ...prevData, isShow: !prevData.isShow }));
   };
@@ -147,12 +138,22 @@ export function Setting() {
           serverSetting={serverSetting}
           saveSetting={saveSetting}
           Popup={
-            <Popup
-              isShowPopup={popupServer.isShow}
-              modalAction={setPopupServerState}
-              type={popupServer.type}
-              message=""
-            />
+            popupServer.isDialog ? (
+              <Popup
+                isShowPopup={popupServer.isShow}
+                modalAction={restartServer}
+                type={popupServer.type}
+                closeAction={setPopupServerState}
+                message={t('MESSAGE.SERVER_RUN_DIALOG')}
+              />
+            ) : (
+              <Popup
+                isShowPopup={popupServer.isShow}
+                modalAction={setPopupServerState}
+                type={popupServer.type}
+                message=""
+              />
+            )
           }
         />
       );
@@ -182,12 +183,6 @@ export function Setting() {
     if (activeMenu() === 'about') {
       sendingMessageToMain({}, SettingPageTypeMessage.showVersion);
       return <AboutComponent version={version} />;
-    }
-
-    if (activeMenu() === 'general') {
-      return (
-        <GeneralComponent langs={langs} onChange={changeLanguage} lang={lng} />
-      );
     }
     return <AboutComponent version={version} />;
   };
@@ -226,6 +221,7 @@ export function Setting() {
           setLoading(false);
           setPopupUpdater({
             isShow: true,
+            isDialog: false,
             type: 'error',
           });
           break;
@@ -248,15 +244,23 @@ export function Setting() {
           setLng(arg.data.general.lang);
           setUpdateSetting({
             autoUpdate: arg.data.general.autoUpdate,
-            updateCheckPeriode: arg.data.general.updateCheckPeriode,
+            updateCheckPeriod: arg.data.general.updateCheckPeriod,
           });
           break;
-        case SettingPageTypeMessage.mainResponse:
+        case SettingPageTypeMessage.mainResponse: {
+          let typeMessage: any;
+          if (arg.data.status && arg.data.isServerRun) {
+            typeMessage = 'warning';
+          } else {
+            typeMessage = arg.data.status ? 'success' : 'error';
+          }
           setPopupServer({
             isShow: true,
-            type: arg.data ? 'success' : 'error',
+            type: typeMessage,
+            isDialog: arg.data.isServerRun,
           });
           break;
+        }
         case SettingPageTypeMessage.showVersion:
           setVersion(arg.data);
           break;
@@ -278,13 +282,7 @@ export function Setting() {
   }, []);
 
   return (
-    <SideBar
-      menus={menus}
-      menuChange={menuChange}
-      langs={langs}
-      lang={lng}
-      onLangChange={changeLanguage}
-    >
+    <SideBar menus={menus} menuChange={menuChange} lang={lng}>
       <MenuComponent />
     </SideBar>
   );

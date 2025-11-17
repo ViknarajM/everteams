@@ -1,20 +1,21 @@
-import { generateToken, setAuthCookies, setNoTeamPopupShowCookie } from '@app/helpers';
-import { authFormValidate } from '@app/helpers/validations';
-import { ILoginResponse } from '@app/interfaces';
+import { generateToken, setAuthCookies, setNoTeamPopupShowCookie } from '@/core/lib/helpers/index';
+import { authFormValidate } from '@/core/lib/helpers/validations';
+import { IAuthResponse } from '@/core/types/interfaces/auth/auth';
 import {
 	acceptInviteRequest,
 	getAllOrganizationTeamRequest,
 	getUserOrganizationsRequest,
 	signInEmailConfirmRequest,
 	verifyInviteCodeRequest
-} from '@app/services/server/requests';
+} from '@/core/services/server/requests';
 import { NextResponse } from 'next/server';
+import { APP_NAME } from '@/core/constants/config/constants';
 
 export async function POST(req: Request) {
 	const res = new NextResponse();
 
 	const body = (await req.json()) as unknown as { email: string; code: string };
-	let loginResponse: ILoginResponse | null = null;
+	let loginResponse: IAuthResponse | null = null;
 
 	const { errors, valid: formValid } = authFormValidate(['email', 'code'], body as any);
 
@@ -97,7 +98,7 @@ export async function POST(req: Request) {
 			return NextResponse.json(
 				{
 					errors: {
-						email: 'Your account is not yet ready to be used on the Ever Teams Platform'
+						email: `Your account is not yet ready to be used on the ${APP_NAME} Platform`
 					}
 				},
 				{ status: 400 }
@@ -105,7 +106,7 @@ export async function POST(req: Request) {
 		}
 
 		const { data: teams } = await getAllOrganizationTeamRequest(
-			{ tenantId, organizationId: organization.organizationId },
+			{ tenantId, organizationId: organization.organizationId || '' },
 			access_token
 		);
 
@@ -122,7 +123,7 @@ export async function POST(req: Request) {
 				},
 				teamId: team?.id,
 				tenantId,
-				organizationId: organization?.organizationId,
+				organizationId: organization?.organizationId || '',
 				languageId: 'en', // TODO: not sure what should be here
 				noTeamPopup: true,
 				userId

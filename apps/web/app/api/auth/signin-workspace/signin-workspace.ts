@@ -1,4 +1,4 @@
-import { authFormValidate } from '@app/helpers/validations';
+import { authFormValidate } from '@/core/lib/helpers/validations';
 import { NextApiRequest, NextApiResponse } from 'next';
 import {
 	acceptInviteRequest,
@@ -6,9 +6,11 @@ import {
 	getUserOrganizationsRequest,
 	signInWorkspaceRequest,
 	verifyInviteCodeRequest
-} from '@app/services/server/requests';
-import { generateToken, setAuthCookies, setNoTeamPopupShowCookie } from '@app/helpers';
-import { ILoginResponse } from '@app/interfaces';
+} from '@/core/services/server/requests';
+import { generateToken, setAuthCookies, setNoTeamPopupShowCookie } from '@/core/lib/helpers/index';
+import { IOrganizationTeam } from '@/core/types/interfaces/team/organization-team';
+import { IAuthResponse } from '@/core/types/interfaces/auth/auth';
+import { APP_NAME } from '@/core/constants/config/constants';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
 	if (req.method !== 'POST') {
@@ -20,6 +22,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		token: string;
 		teamId: string;
 		code: string;
+		defaultTeamId?: IOrganizationTeam['id'];
+		lastTeamId?: IOrganizationTeam['id'];
 	};
 
 	const { errors, valid: formValid } = authFormValidate(['email'], body as any);
@@ -34,7 +38,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			return;
 		}
 
-		let loginResponse: ILoginResponse | null = null;
+		let loginResponse: IAuthResponse | null = null;
 
 		/**
 		 * Verify first if match with invite code
@@ -100,12 +104,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			if (!organization) {
 				return res.status(400).json({
 					errors: {
-						email: 'Your account is not yet ready to be used on the Ever Teams Platform'
+						email: `Your account is not yet ready to be used on the ${APP_NAME} Platform`
 					}
 				});
 			}
 			const { data: teams } = await getAllOrganizationTeamRequest(
-				{ tenantId, organizationId: organization.organizationId },
+				{ tenantId, organizationId: organization.organizationId || '' },
 				access_token
 			);
 
@@ -122,7 +126,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 					},
 					teamId: team?.id,
 					tenantId,
-					organizationId: organization?.organizationId,
+					organizationId: organization?.organizationId || '',
 					languageId: 'en', // TODO: not sure what should be here
 					noTeamPopup: true,
 					userId
@@ -143,7 +147,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	}
 
 	// Accept Invite Flow End
-	const { data } = await signInWorkspaceRequest(body.email, body.token);
+	const { email, token, defaultTeamId, lastTeamId } = body;
+	const { data } = await signInWorkspaceRequest({ email, token, defaultTeamId, lastTeamId });
 
 	/**
 	 * Get the first team from first organization
@@ -159,7 +164,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	if (!organization) {
 		return res.status(400).json({
 			errors: {
-				email: 'Your account is not yet ready to be used on the Ever Teams Platform'
+				email: `Your account is not yet ready to be used on the ${APP_NAME} Platform`
 			}
 		});
 	}
@@ -172,7 +177,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			},
 			teamId: body.teamId,
 			tenantId,
-			organizationId: organization?.organizationId,
+			organizationId: organization?.organizationId || '',
 			languageId: 'en', // TODO: not sure what should be here
 			noTeamPopup: true,
 			userId

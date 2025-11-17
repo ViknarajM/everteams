@@ -1,6 +1,6 @@
-import { authFormValidate } from '@app/helpers/validations';
-import { authenticatedGuard } from '@app/services/server/guards/authenticated-guard-app';
-import { verifyUserEmailByCodeRequest } from '@app/services/server/requests';
+import { authFormValidate } from '@/core/lib/helpers/validations';
+import { authenticatedGuard } from '@/core/services/server/guards/authenticated-guard-app';
+import { verifyUserEmailByCodeRequest } from '@/core/services/server/requests';
 import { NextResponse } from 'next/server';
 
 export async function POST(req: Request) {
@@ -21,7 +21,7 @@ export async function POST(req: Request) {
 		bearer_token: access_token,
 		tenantId,
 		code: body.code,
-		email: user.email
+		email: user.email || ''
 	});
 
 	return $res(data);
